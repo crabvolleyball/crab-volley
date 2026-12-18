@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Crab Volleyball Arcade</title>
+<title>Crab Volleyball Arcade - Masterwork Edition</title>
 <style>
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -45,18 +45,14 @@ header {
   box-shadow: 2px 2px 0 #000; font-family: sans-serif; text-shadow: none;
 }
 
-/* SCROLL-SAFE MAIN AREA (Centers when it fits, scrolls cleanly when smaller) */
 main {
   width: 100%; flex: 1; min-height: 0;
   display: flex; flex-direction: column; align-items: center;
   overflow-y: auto; -webkit-overflow-scrolling: touch;
   padding: 6px; position: relative;
 }
-main.playing-lock {
-  overflow: hidden; padding: 0;
-}
+main.playing-lock { overflow: hidden; padding: 0; }
 
-/* CLASSIC BACK-TO-BASICS ARCADE PANEL */
 .panel {
   width: min(880px, 96%); background: #fffbe8; border: 5px solid #142800;
   border-radius: 20px; box-shadow: 8px 8px 0 #000;
@@ -76,15 +72,8 @@ h1 {
   margin-bottom: 14px; letter-spacing: 0.4px;
 }
 
-/* SYMMETRICAL 2-COLUMN BUTTON GRID */
-.btn-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-  max-width: 600px; margin: 0 auto;
-}
-.mini-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-  max-width: 600px; margin: 12px auto 0;
-}
+.btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 600px; margin: 0 auto; }
+.mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 600px; margin: 12px auto 0; }
 @media (max-width: 560px) {
   .btn-grid { grid-template-columns: 1fr; }
   .mini-grid { grid-template-columns: 1fr 1fr; }
@@ -105,7 +94,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .big { min-height: 54px; font-size: 17px; }
 .mini-btn { font-size: 13px; padding: 8px 6px; }
 
-/* LOBBY & CUSTOMIZATION */
 .lobby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; text-align: left; }
 @media (max-width: 560px) { .lobby-grid { grid-template-columns: 1fr; } }
 .team-box { background: #fff; border: 3px solid #000; border-radius: 12px; padding: 8px; }
@@ -129,7 +117,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 }
 .secret-input { background: #fff9c4; border-color: #f57f17; width: 150px; }
 
-/* VICE CARDS */
 .vice-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
 @media (max-width: 600px) { .vice-cards-grid { grid-template-columns: 1fr; } }
 .card-item {
@@ -154,7 +141,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .card-desc { font-size: 11px; font-family: sans-serif; font-weight: bold; color: #e0e7ff; }
 .vote-count { font-size: 12px; color: #00ffff; font-family: monospace; font-weight: 900; margin-top: 6px; }
 
-/* SHOP & LEADERBOARD */
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 8px; }
 .shop-card {
   background: #f8fafc; border: 2.5px solid #000; border-radius: 10px; padding: 8px;
@@ -164,7 +150,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .leader-table th, .leader-table td { border: 2px solid #000; padding: 6px; text-align: center; }
 .leader-table th { background: #ffe600; }
 
-/* IN-GAME FULL-STRETCH FIT VIEW */
 #game-section {
   width: 100%; height: 100%; flex: 1; min-height: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
@@ -184,7 +169,6 @@ canvas#beachCourt {
   text-align: center; pointer-events: none; z-index: 30; width: 92%;
 }
 
-/* TOUCHPAD */
 .touchpad-bar {
   width: 100%; max-width: 1600px; display: none; justify-content: space-between;
   align-items: center; padding: 4px 6px; touch-action: none; flex-shrink: 0;
@@ -206,7 +190,6 @@ canvas#beachCourt {
   font-family: sans-serif; font-weight: bold; text-shadow: 1px 1px 0 #000; flex-shrink: 0;
 }
 
-/* CRABVILLE VILLAGE & HOUSES */
 #crabvilleModal {
   padding: 8px; width: min(1160px, 97%); background: #0284c7; border-color: #0369a1;
 }
@@ -245,7 +228,6 @@ canvas#beachCourt {
   padding: 6px; margin-top: 6px; display: flex; gap: 6px; overflow-x: auto; align-items: center;
 }
 
-/* CRABCHAT */
 #crabchatModal { background: #f0f4f8; border-color: #334e68; max-width: 820px; }
 .chat-screen-top {
   background: #f8fafc; border: 3px solid #486581; border-radius: 10px;
@@ -261,7 +243,6 @@ canvas#beachCourt {
   touch-action: none; width: 100%; height: 96px;
 }
 
-/* CUTSCENE & CREDITS */
 #newsCutsceneModal {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
   width: min(820px, 94%); background: #1a0026; border: 5px solid #ff007f;
@@ -271,6 +252,7 @@ canvas#beachCourt {
   background: #d50000; color: #fff; padding: 4px 10px; font-size: 14px;
   border-radius: 6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
 }
+.audrey-layout { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .timer-bar { width: 100%; height: 8px; background: #333; border-radius: 4px; overflow: hidden; margin-top: 10px; }
 .timer-fill { width: 100%; height: 100%; background: #00ffff; transition: width 0.1s linear; }
 #movieCreditsModal {
@@ -286,7 +268,7 @@ canvas#beachCourt {
   <header>
     <div class="brand">🦀 CRAB <span>VOLLEYBALL</span></div>
     <div class="header-actions">
-      <div class="hud-pill">🪙 <span id="headerCoins">75</span> CC</div>
+      <div class="hud-pill">🪙 <span id="headerCoins">50</span> CC</div>
       <button id="ctrlToggleBtn" class="hud-pill" style="background:#ffe082;cursor:pointer;" onclick="toggleTouchMode()">🕹️ TOUCH: AUTO</button>
       <button id="bgmToggleBtn" class="hud-pill" style="background:#a7f3d0;cursor:pointer;" onclick="toggleAudioMute()">🔊 SOUND</button>
       <div id="roomBadge" class="room-badge">Arcade 2v2</div>
@@ -294,10 +276,10 @@ canvas#beachCourt {
   </header>
 
   <main id="mainContainer">
-    <!-- CLEAN BACK-TO-BASICS MAIN MENU -->
+    <!-- MAIN MENU -->
     <section id="menuPanel" class="panel">
       <h1>CRAB VOLLEYBALL</h1>
-      <p class="sub">First to 5 Points · Best of 3 Sets · Center Tip-Off · Weighted Landings</p>
+      <p class="sub">First to 5 Points · Best of 3 Sets · Claw-Vault Physics · Teammate Shoving</p>
 
       <div class="btn-grid">
         <button class="big primary" onclick="showSubmodeSelect('solo')">PLAY SOLO / BOTS</button>
@@ -374,16 +356,36 @@ canvas#beachCourt {
       </div>
     </section>
 
-    <!-- SUB-MODE SELECTION -->
+    <!-- SUB-MODE & CRAB WAGER SELECTION -->
     <section id="submodeModal" class="panel hidden">
       <h1>CHOOSE MATCH STYLE</h1>
-      <p class="sub" id="submodeSubtitle">Select your game environment and ruleset</p>
+      <p class="sub" id="submodeSubtitle">Select your game environment and place a CrabCoin bet!</p>
+
+      <div class="customizer-box" style="margin-bottom:12px;background:#fff9c4;border-color:#d97706;">
+        <div class="custom-row">
+          <b>🎲 WAGER ON TOP SCORER (2.5x PAYOUT):</b>
+          <select id="betCrabSelect" class="custom-input">
+            <option value="0">CRAB 1 (YOU)</option>
+            <option value="1">BOT BLUE</option>
+            <option value="2">BOT RED 1</option>
+            <option value="3">BOT RED 2</option>
+          </select>
+          <b>BET:</b>
+          <select id="betAmountSelect" class="custom-input">
+            <option value="0">NO BET (0 CC)</option>
+            <option value="10">10 CC</option>
+            <option value="25">25 CC</option>
+            <option value="50">50 CC</option>
+          </select>
+        </div>
+      </div>
+
       <div class="btn-grid">
         <button class="big primary" id="standardModeBtn" onclick="selectGameSubmode('standard')">☀️ STANDARD BEACH</button>
         <button class="big vice-btn" id="viceModeBtn" onclick="selectGameSubmode('vice')">🌴 VICE MODE</button>
       </div>
       <div style="max-width:600px;margin:10px auto 0;">
-        <button class="big tsunami-btn" id="tsunamiModeBtn" style="width:100%;" onclick="selectGameSubmode('tsunami')">🥞 TSUNAMI ESCAPE (WAFFLE HOUSE RUN)</button>
+        <button class="big tsunami-btn" id="tsunamiModeBtn" style="width:100%;" onclick="selectGameSubmode('tsunami')">🥞 TSUNAMI ESCAPE (4-ZONE WAFFLE RUN)</button>
       </div>
       <div style="margin-top:14px;">
         <button onclick="backToLobbyOrMenu()" style="padding:6px 14px;font-size:13px;">BACK</button>
@@ -404,7 +406,7 @@ canvas#beachCourt {
     <!-- BEACH BAG & COSMETIC / PET SHOP -->
     <section id="lockerModal" class="panel hidden">
       <h1>🎒 BEACH BAG, PETS & SHOP</h1>
-      <p class="sub">Coins: <b id="shopCoinsText">75</b> CC · Wins: <b id="careerWins">0</b> · Best Escape: <b id="careerBestEscape">--</b></p>
+      <p class="sub">Coins: <b id="shopCoinsText">50</b> CC · Wins: <b id="careerWins">0</b> · Best Escape: <b id="careerBestEscape">--</b></p>
       <div class="customizer-box">
         <div class="custom-row">
           <b>SKIN:</b> <select id="colorwaySelect" class="custom-input" onchange="onShopDropdownChange()"></select>
@@ -508,7 +510,7 @@ canvas#beachCourt {
       </div>
 
       <div id="furnitureBar" class="furniture-tray hidden">
-        <span style="font-size:11px;font-family:sans-serif;white-space:nowrap;"><b>PLACE:</b></span>
+        <span style="font-size:11px;font-family:sans-serif;white-space:nowrap;"><b>MY FURNITURE (DRAG IN HOUSE!):</b></span>
         <div id="furnitureTrayBtns" style="display:flex;gap:5px;"></div>
       </div>
     </section>
@@ -519,23 +521,28 @@ canvas#beachCourt {
         <canvas id="beachCourt" width="1600" height="850"></canvas>
         <div id="toast" class="toast hidden"></div>
 
+        <!-- AUDREY POPPAGEE NEWS CUTSCENE WITH BLONDE CRAB REPORTER PORTRAIT -->
         <div id="newsCutsceneModal" class="hidden">
           <div class="news-topbar">
             <span>🚨 ACTION NEWS 6: METEOROLOGIST AUDREY POPPAGEE 🚨</span>
             <button onclick="skipNewsCutscene()" style="padding:3px 10px;font-size:11px;background:#fff;color:#000;">SKIP</button>
           </div>
-          <p style="font-family:sans-serif;font-size:14px;line-height:1.4;margin:6px 0;">
-            "LIVE from Beach Action News 6! A Category 5 Tsunami has wiped out the net!<br>
-            All crabs must sprint <b>EAST</b> across <b>20,000 feet</b> of collapsing ocean piers to reach the<br>
-            <b style="color:#ffe57f;font-size:16px;">🥞 24-HOUR ALL-NIGHT WAFFLE HOUSE! 🥞</b>"
-          </p>
+          <div class="audrey-layout">
+            <canvas id="audreyPortraitCanvas" width="150" height="120" style="border:3px solid #ffe600;border-radius:10px;background:#0284c7;flex-shrink:0;"></canvas>
+            <p style="font-family:sans-serif;font-size:13px;line-height:1.4;margin:0;text-align:left;flex:1;min-width:210px;">
+              "This is <b>Meteorologist Audrey PoppaGee</b> LIVE from Beach Action News 6!<br>
+              A Category 5 Tsunami has wiped out the volleyball net!<br>
+              Sprint <b>EAST</b> across <b>4 coastal zones (20,000 ft)</b> of collapsing piers & storm buoys to shelter at the
+              <b style="color:#ffe57f;">🥞 24-HOUR ALL-NIGHT WAFFLE HOUSE! 🥞</b>"
+            </p>
+          </div>
           <div class="timer-bar"><div id="newsTimerFill" class="timer-fill"></div></div>
         </div>
 
         <div id="movieCreditsModal" class="hidden">
           <h2 style="font-size:32px;margin:0 0 8px;">🥞 WAFFLE HOUSE SAFE SHELTER! 🥞</h2>
           <p id="creditsStatsText" style="font-family:sans-serif;color:#fff;font-size:15px;"></p>
-          <p style="font-family:sans-serif;color:#00ffff;font-size:13px;">Directed by CrabVolleyball Arcade · Cast: You & Your Trusty Pet</p>
+          <p style="font-family:sans-serif;color:#00ffff;font-size:13px;">Directed by CrabVolleyball Arcade · Starring You & Your Trusty Pet</p>
           <div style="display:flex;gap:10px;margin-top:14px;">
             <button class="primary" onclick="backToLobbyOrMenuFromMatch()">🦀 PLAY AGAIN</button>
             <button onclick="quitToMenu()">🏠 MAIN MENU</button>
@@ -549,14 +556,14 @@ canvas#beachCourt {
           <button id="btnRight">▶<span>RUN</span></button>
         </div>
         <div class="touch-cluster">
-          <button id="btnRotLeft" class="rotate">↺<span>SWING L</span></button>
-          <button id="btnRotRight" class="rotate">↻<span>SWING R</span></button>
+          <button id="btnRotLeft" class="rotate">↺<span>CLAW L</span></button>
+          <button id="btnRotRight" class="rotate">↻<span>CLAW R</span></button>
           <button id="btnJump" class="jump">🔴<span>HOP</span></button>
         </div>
       </div>
 
       <div class="bottom-bar">
-        <div>⌨️ <b>A / D</b> Run · <b>← / →</b> (or Q/E) Swing · <b>Space</b> Hop</div>
+        <div>⌨️ <b>A / D</b> Run · <b>← / →</b> (or Q/E) Prop/Swing Claw · <b>Space</b> Hop (Vault off Claw!)</div>
         <button id="quitMatchBtn" onclick="quitToMenu()" style="padding:3px 10px;font-size:11px;">QUIT MENU</button>
       </div>
     </section>
@@ -592,25 +599,27 @@ function sanitizePlayerName(raw, fallback = "CRAB") {
   return clean || fallback;
 }
 
+// PROFILE (NEW PROFILES START WITH 50 COINS!)
 const DEFAULT_PROFILE = {
-  name: "CRAB-1", crabCoins: 75, wins: 0, bestEscape: null,
+  name: "CRAB-1", crabCoins: 50, wins: 0, bestEscape: null,
   hat: "pineapple", colorway: "classic", clawAcc: "none", pet: "none",
   house: "beach_cottage",
   ownedHats: ["pineapple"], ownedColorways: ["classic"], ownedClaws: ["none"],
   ownedPets: ["none"], ownedHouses: ["beach_cottage"],
-  homeItems: [{ id: "palm_mat", x: 640, y: 510 }, { id: "surfboard", x: 460, y: 470 }]
+  ownedFurniture: ["palm_mat", "surfboard"],
+  homeItems: [{ id: "palm_mat", x: 640, y: 510 }, { id: "surfboard", x: 430, y: 455 }]
 };
 let profile = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
 
 function loadProfile() {
   try {
-    const s = localStorage.getItem("crab_volley_master_v3");
+    const s = localStorage.getItem("crab_volley_master_v4");
     if (s) profile = Object.assign(JSON.parse(JSON.stringify(DEFAULT_PROFILE)), JSON.parse(s));
   } catch (e) {}
   updateCoinUI();
 }
 function saveProfile() {
-  try { localStorage.setItem("crab_volley_master_v3", JSON.stringify(profile)); } catch (e) {}
+  try { localStorage.setItem("crab_volley_master_v4", JSON.stringify(profile)); } catch (e) {}
   updateCoinUI();
 }
 function awardCoins(amt, reason = "") {
@@ -649,23 +658,23 @@ const CATALOG = {
   ],
   pets: [
     { id: "none", name: "No Pet", price: 0 },
-    { id: "worm", name: "Pet Worm 🪱", price: 100 },
-    { id: "starfish", name: "Pet Starfish ⭐", price: 120 },
+    { id: "worm", name: "Pet Worm 🪱", price: 80 },
+    { id: "starfish", name: "Pet Starfish ⭐", price: 110 },
     { id: "baby_crab", name: "Baby Crab 🦀", price: 150 },
-    { id: "doby_pup", name: "Doby Pup 🐶", price: 300 }
+    { id: "doby_pup", name: "Doby Pup 🐶", price: 250 }
   ],
   houses: [
     { id: "beach_cottage", name: "Shell Cottage", price: 0, icon: "🛖" },
-    { id: "sand_castle", name: "Sandstone Villa", price: 200, icon: "🏰" },
-    { id: "tiki_villa", name: "Tiki Palm Villa", price: 450, icon: "🌴" },
-    { id: "neon_penthouse", name: "Vice Penthouse", price: 800, icon: "🌆" }
+    { id: "sand_castle", name: "Sandstone Villa", price: 180, icon: "🏰" },
+    { id: "tiki_villa", name: "Tiki Palm Villa", price: 400, icon: "🌴" },
+    { id: "neon_penthouse", name: "Vice Penthouse", price: 750, icon: "🌆" }
   ],
   furniture: [
-    { id: "palm_mat", name: "Tiki Rug", price: 25, icon: "🧶" },
-    { id: "surfboard", name: "Surfboard", price: 55, icon: "🏄" },
-    { id: "lava_lamp", name: "Lava Lamp", price: 40, icon: "🪔" },
-    { id: "arcade_cab", name: "Arcade Cab", price: 120, icon: "🕹️" },
-    { id: "disco_ball", name: "Disco Ball", price: 90, icon: "🪩" }
+    { id: "palm_mat", name: "Tiki Rug", price: 0 },
+    { id: "surfboard", name: "Surfboard", price: 0 },
+    { id: "lava_lamp", name: "Lava Lamp", price: 40 },
+    { id: "arcade_cab", name: "Arcade Cab", price: 100 },
+    { id: "disco_ball", name: "Disco Ball", price: 80 }
   ]
 };
 
@@ -798,6 +807,9 @@ function getLocalInput() {
 let activeGameMode = "standard", chosenViceCard = null, currentDrawnCards = [];
 let pendingModeContext = "solo", cardVotes = [0, 0, 0], myCardVoteIndex = 0;
 let freezeCooldown = 8.0, isFrozen = false, freezeWarningTimer = 0, animTimer = 0, raveTimer = 0;
+let spikeToastCooldown = 0, lastToucherIdx = 0;
+let activeWager = { crabIdx: 0, amount: 0 };
+
 let tsunamiX = -260, tsunamiCameraX = 0, tsunamiStartMs = 0, tsunamiTimerId = null;
 const PIER_PLATS = [];
 
@@ -807,7 +819,8 @@ function createCrab(id, team, x, name = "") {
     hat: "pineapple", colorway: "classic", clawAcc: "none", pet: "none",
     name: name || `CRAB-${id}`, spriteType: "crab",
     radius: 54, width: 146, height: 58, halfW: 73, halfH: 26,
-    isGrounded: true, canJump: true, jumpHoldTimer: 0
+    isGrounded: true, canJump: true, jumpHoldTimer: 0,
+    pointsScored: 0, lastSafeX: x, eliminated: false, finished: false, finishTime: 0
   };
 }
 let players = [
@@ -823,7 +836,7 @@ const VICE_CARS = [{ x: 100, spd: 140, color: "#ff007f" }, { x: 700, spd: 110, c
 let proceduralClouds = [];
 function generateClouds() {
   proceduralClouds = [];
-  for (let i = 0; i < 5; i++) proceduralClouds.push({ x: i * 330 + 60, y: 105 + Math.random() * 75, r: 34 + Math.random() * 12, driftSpd: 5 + Math.random() * 5 });
+  for (let i = 0; i < 5; i++) proceduralClouds.push({ x: i * 330 + 60, y: 105 + Math.random() * 75, r: 34 + Math.random() * 10, driftSpd: 5 + Math.random() * 4 });
 }
 generateClouds();
 
@@ -856,13 +869,16 @@ function drawVectorCrab(c, p) {
   c.moveTo(42, 10); c.lineTo(60, 26); c.moveTo(32, 14); c.lineTo(44, 28);
   c.stroke();
 
+  // Articulated Claws (extend downward/outward to prop up on sand!)
   [-1, 1].forEach(side => {
+    const propping = (side === -1 && p.angle < -0.2) || (side === 1 && p.angle > 0.2);
     c.save();
-    c.translate(side * 46, -2);
+    c.translate(side * 46, propping ? 4 : -2);
     c.scale(side * cScale, cScale);
+    c.rotate(propping ? 0.35 : -0.25);
     c.fillStyle = p.clawAcc === "boxing" ? "#dc2626" : (p.clawAcc === "gold" ? "#ffd700" : (p.clawAcc === "glow" ? "#00ffff" : cols.body));
     c.strokeStyle = cols.out; c.lineWidth = 3.5;
-    c.beginPath(); c.ellipse(16, -8, 18, 13, -0.35, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(16, -4, 20, 13, 0, 0, Math.PI * 2); c.fill(); c.stroke();
     c.restore();
   });
 
@@ -924,6 +940,51 @@ function drawPet(c, petId, x, y, t) {
   c.restore();
 }
 
+// CLEAN TWO-PASS PUFFY CLOUD (ZERO INTERNAL LINES!)
+function drawCleanCloud(c, x, y, r, col) {
+  const puffs = [[-r*0.9, r*0.15, r*0.65], [-r*0.4, -r*0.35, r*0.85], [r*0.25, -r*0.45, r*0.95], [r*0.85, -r*0.15, r*0.75], [r*1.15, r*0.2, r*0.55], [0, r*0.22, r*0.72]];
+  c.save();
+  c.fillStyle = "#000";
+  puffs.forEach(([dx, dy, rad]) => { c.beginPath(); c.arc(x + dx, y + dy, rad + 3, 0, Math.PI * 2); c.fill(); });
+  c.fillStyle = col;
+  puffs.forEach(([dx, dy, rad]) => { c.beginPath(); c.arc(x + dx, y + dy, rad, 0, Math.PI * 2); c.fill(); });
+  c.restore();
+}
+
+// TRUE MULTI-PANEL BEACH BALL
+function drawBeachBall(c, isVice) {
+  c.save();
+  c.translate(ball.x, ball.y);
+  if (isFrozen) {
+    c.fillStyle = "rgba(128,222,234,0.8)"; c.strokeStyle = "#fff"; c.lineWidth = 3;
+    c.fillRect(-ball.r - 6, -ball.r - 6, (ball.r + 6) * 2, (ball.r + 6) * 2);
+    c.strokeRect(-ball.r - 6, -ball.r - 6, (ball.r + 6) * 2, (ball.r + 6) * 2);
+  }
+  c.rotate(ball.rot);
+  c.beginPath(); c.arc(0, 0, ball.r, 0, Math.PI * 2); c.clip();
+  c.fillStyle = "#ffffff"; c.fillRect(-ball.r, -ball.r, ball.r * 2, ball.r * 2);
+
+  // Curved multi-color beach ball panels
+  c.fillStyle = isVice ? "#00e5ff" : "#ef4444";
+  c.beginPath(); c.ellipse(-ball.r * 0.45, 0, ball.r * 0.52, ball.r * 1.1, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = isVice ? "#ff007f" : "#0284c7";
+  c.beginPath(); c.ellipse(ball.r * 0.45, 0, ball.r * 0.52, ball.r * 1.1, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = isVice ? "#ffe600" : "#facc15";
+  c.beginPath(); c.ellipse(0, 0, ball.r * 0.25, ball.r * 1.1, 0, 0, Math.PI * 2); c.fill();
+  // Top white cap & glossy shine
+  c.fillStyle = "#ffffff";
+  c.beginPath(); c.arc(0, 0, ball.r * 0.24, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = "#111"; c.lineWidth = 2; c.stroke();
+  c.restore();
+
+  c.save(); c.translate(ball.x, ball.y);
+  c.strokeStyle = "#111"; c.lineWidth = 2.5;
+  c.beginPath(); c.arc(0, 0, ball.r, 0, Math.PI * 2); c.stroke();
+  c.fillStyle = "rgba(255,255,255,0.45)";
+  c.beginPath(); c.arc(-ball.r * 0.35, -ball.r * 0.35, ball.r * 0.22, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+
 function showToast(text, dur = 1.2) {
   const t = document.getElementById("toast");
   if (!t) return;
@@ -931,13 +992,22 @@ function showToast(text, dur = 1.2) {
   t.innerText = text; t.classList.remove("hidden"); match.toastTimer = dur;
 }
 
+// ============================================================================
+// PHYSICS ENGINE: CLAW PROPPING + FULL TEAMMATE PUSHING + FLOATY BALL
+// ============================================================================
 function updatePlayer(p, input, dt) {
+  if (p.eliminated || p.finished) return;
   let speedMult = 1.0;
   if (chosenViceCard && chosenViceCard.effect === "turbo_speed") speedMult = 1.35;
   if (chosenViceCard && chosenViceCard.effect === "mini_crabs") speedMult = 1.2;
 
   const moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
-  p.vx += (moveDir * 510 * speedMult - p.vx) * 16 * dt;
+  p.vx += (moveDir * 500 * speedMult - p.vx) * 15 * dt;
+
+  // Claw-prop horizontal leverage when leaning on a claw on the sand!
+  if (p.isGrounded && Math.abs(p.angle) > 0.25) {
+    p.vx += Math.sign(p.angle) * 280 * dt;
+  }
   p.x += p.vx * dt;
 
   if (activeGameMode === "tsunami") {
@@ -949,20 +1019,34 @@ function updatePlayer(p, input, dt) {
     if (p.x > maxX) { p.x = maxX; p.vx = 0; }
   }
 
-  const rotSpd = (chosenViceCard && chosenViceCard.effect === "turbo_speed") ? 16.0 : 10.5;
-  if (input.rotLeft) p.angVel = -rotSpd;
-  else if (input.rotRight) p.angVel = rotSpd;
-  else {
-    p.angVel *= 0.56;
-    if (p.isGrounded && Math.abs(p.angle) < 0.6) p.angle += (-p.angle) * 10 * dt;
+  // CLAW PROPPING & SWINGING (NO 360 SPINOUT ON GROUND!)
+  const rotSpd = (chosenViceCard && chosenViceCard.effect === "turbo_speed") ? 13.5 : 9.2;
+  if (input.rotLeft) {
+    p.angVel = -rotSpd;
+  } else if (input.rotRight) {
+    p.angVel = rotSpd;
+  } else {
+    p.angVel *= 0.65;
+    p.angle += (-p.angle) * 8 * dt;
   }
-  p.angle = Math.atan2(Math.sin(p.angle + p.angVel * dt), Math.cos(p.angle + p.angVel * dt));
+  p.angle += p.angVel * dt;
 
-  const jImp = (chosenViceCard && chosenViceCard.effect === "spring_jump") ? -780 : -580;
-  const sBurn = (chosenViceCard && chosenViceCard.effect === "spring_jump") ? 2500 : 1950;
+  // Clamp ground tilt to +/- 52 deg so the crab physically props up on its claw!
+  const maxTilt = p.isGrounded ? 0.90 : 1.35;
+  if (p.angle > maxTilt) { p.angle = maxTilt; p.angVel = Math.min(0, p.angVel); }
+  if (p.angle < -maxTilt) { p.angle = -maxTilt; p.angVel = Math.max(0, p.angVel); }
+
+  // Claw Vault Jump: jumping while propped on a claw boosts higher & pushes off!
+  const isProppedOnClaw = p.isGrounded && Math.abs(p.angle) > 0.35;
+  const clawVaultBonus = isProppedOnClaw ? -95 : 0;
+  const jImp = ((chosenViceCard && chosenViceCard.effect === "spring_jump") ? -760 : -575) + clawVaultBonus;
+  const sBurn = (chosenViceCard && chosenViceCard.effect === "spring_jump") ? 2450 : 1900;
+
   if (input.jump) {
     if (p.isGrounded && p.canJump) {
-      p.vy = jImp; p.isGrounded = false; p.canJump = false; p.jumpHoldTimer = 0.35; sfx.jump();
+      p.vy = jImp;
+      if (isProppedOnClaw) p.vx += Math.sign(p.angle) * 140;
+      p.isGrounded = false; p.canJump = false; p.jumpHoldTimer = 0.35; sfx.jump();
     } else if (p.jumpHoldTimer > 0) {
       p.vy -= sBurn * dt; p.jumpHoldTimer -= dt;
       if (p.jumpHoldTimer <= 0.05 && p.jumpHoldTimer > 0) sfx.superJump();
@@ -972,37 +1056,62 @@ function updatePlayer(p, input, dt) {
     if (p.isGrounded) p.canJump = true;
   }
 
-  const grav = (chosenViceCard && chosenViceCard.effect === "low_grav") ? 1050 : 1500;
-  p.vy += grav * dt; p.y += p.vy * dt;
+  const grav = (chosenViceCard && chosenViceCard.effect === "low_grav") ? 980 : 1450;
+  p.vy += grav * dt;
+  p.y += p.vy * dt;
 
-  const dynH = p.halfW * Math.abs(Math.sin(p.angle)) + p.halfH * Math.abs(Math.cos(p.angle));
+  // Claw extension physically lifts the crab center UP when leaning on a claw!
+  const clawLift = Math.abs(Math.sin(p.angle)) * 46 + Math.abs(Math.cos(p.angle)) * p.halfH;
   if (activeGameMode === "tsunami") {
-    let overSolid = false;
-    for (const pl of PIER_PLATS) { if (p.x >= pl.x && p.x <= pl.x + pl.w) { overSolid = true; break; } }
-    if (overSolid && p.y + dynH >= FLOOR_Y && p.y + dynH <= FLOOR_Y + 45 && p.vy >= 0) {
-      p.y = FLOOR_Y - dynH; p.vy = 0; p.isGrounded = true; p.canJump = true;
-    } else if (p.y > CH + 60) {
-      p.x = Math.max(tsunamiX + 240, p.x - 160); p.y = FLOOR_Y - 120; p.vy = 0; sfx.crushDown();
+    let curPlat = null;
+    for (const pl of PIER_PLATS) {
+      if (p.x >= pl.x - 16 && p.x <= pl.x + pl.w + 16) { curPlat = pl; break; }
     }
-  } else if (p.y + dynH >= FLOOR_Y) {
-    p.y = FLOOR_Y - dynH; p.vy = 0; p.isGrounded = true; p.canJump = true;
+    const platTop = curPlat ? curPlat.y : 9999;
+    if (curPlat && p.y + clawLift >= platTop && p.y + clawLift <= platTop + 48 && p.vy >= 0) {
+      p.y = platTop - clawLift; p.vy = 0; p.isGrounded = true; p.canJump = true;
+      p.lastSafeX = Math.max(p.lastSafeX, curPlat.x + 60);
+    } else if (p.y > CH + 50) {
+      // Splash ONLY this crab back to its last safe pier (never teleports other players!)
+      p.x = Math.max(tsunamiX + 260, p.lastSafeX);
+      p.y = FLOOR_Y - 140; p.vx = 0; p.vy = 0;
+      if (p === players[match.myPlayerIndex]) sfx.crushDown();
+    }
+  } else if (p.y + clawLift >= FLOOR_Y) {
+    p.y = FLOOR_Y - clawLift; p.vy = 0; p.isGrounded = true; p.canJump = true;
   }
 }
 
+// SOLID CRAB-TO-CRAB PUSHING & SPRINGBOARD BOUNCE (NO WEARING TEAMMATES AS HATS!)
 function resolveCrabCollisions() {
   if (activeGameMode === "tsunami") return;
-  const minDist = (chosenViceCard && chosenViceCard.effect === "mini_crabs") ? 55 : 78;
+  const minX = (chosenViceCard && chosenViceCard.effect === "mini_crabs") ? 76 : 108;
+  const minY = (chosenViceCard && chosenViceCard.effect === "mini_crabs") ? 36 : 48;
+
   for (let i = 0; i < 4; i++) {
     for (let j = i + 1; j < 4; j++) {
       const p1 = players[i], p2 = players[j];
-      const dx = p2.x - p1.x, dy = p2.y - p1.y, dist = Math.hypot(dx, dy);
-      if (dist < minDist && dist > 0.001) {
-        const nx = dx / dist, ny = dy / dist, ov = minDist - dist;
-        p1.x -= nx * ov * 0.5; p1.y -= ny * ov * 0.5;
-        p2.x += nx * ov * 0.5; p2.y += ny * ov * 0.5;
-        if (Math.abs(ny) > 0.35) {
-          if (p1.y < p2.y) { p1.y = p2.y - 48; p1.vy = 0; p1.isGrounded = true; p1.canJump = true; }
-          else { p2.y = p1.y - 48; p2.vy = 0; p2.isGrounded = true; p2.canJump = true; }
+      const dx = p2.x - p1.x, dy = p2.y - p1.y;
+      const ox = minX - Math.abs(dx), oy = minY - Math.abs(dy);
+      if (ox > 0 && oy > 0) {
+        if (ox < oy * 1.4) {
+          // Solid horizontal shove with momentum transfer!
+          const dir = dx >= 0 ? 1 : -1;
+          p1.x -= dir * ox * 0.52;
+          p2.x += dir * ox * 0.52;
+          const vDiff = p1.vx - p2.vx;
+          p1.vx -= vDiff * 0.55;
+          p2.vx += vDiff * 0.55;
+        } else {
+          // Bounce off teammate's shell instead of locking onto their head!
+          const top = p1.y < p2.y ? p1 : p2;
+          const bot = p1.y < p2.y ? p2 : p1;
+          top.y = bot.y - minY - 2;
+          top.vy = -380; // Crisp teammate hop bounce!
+          const pushDir = (top.x >= bot.x) ? 1 : -1;
+          top.vx += pushDir * 170;
+          bot.vx -= pushDir * 70;
+          sfx.bodyBump();
         }
       }
     }
@@ -1014,7 +1123,7 @@ function getAIInput(p) {
   if (activeGameMode === "tsunami") {
     inp.right = true;
     for (const pl of PIER_PLATS) {
-      if (p.x >= pl.x + pl.w - 65 && p.x <= pl.x + pl.w + 10 && p.isGrounded) inp.jump = true;
+      if (p.x >= pl.x + pl.w - 75 && p.x <= pl.x + pl.w + 10 && p.isGrounded) inp.jump = true;
     }
     return inp;
   }
@@ -1022,14 +1131,15 @@ function getAIInput(p) {
   const inCourt = (p.team === 1 && ball.x < CW / 2) || (p.team === 2 && ball.x >= CW / 2);
   const dx = (inCourt ? ball.x : homeX) - p.x;
   if (Math.abs(dx) > 22) { if (dx < 0) inp.left = true; else inp.right = true; }
-  if (Math.abs(p.angle) > 0.35) { if (p.angle > 0) inp.rotLeft = true; else inp.rotRight = true; }
-  if (inCourt && Math.hypot(ball.x - p.x, ball.y - p.y) < 115 && ball.y < p.y) {
+  if (Math.abs(p.angle) > 0.25) { if (p.angle > 0) inp.rotLeft = true; else inp.rotRight = true; }
+  if (inCourt && Math.hypot(ball.x - p.x, ball.y - p.y) < 120 && ball.y < p.y) {
     if (p.team === 1) inp.rotRight = true; else inp.rotLeft = true;
   }
-  if (inCourt && ball.y < 580 && Math.abs(dx) < 75 && p.isGrounded) inp.jump = true;
+  if (inCourt && ball.y < 590 && Math.abs(dx) < 85 && p.isGrounded) inp.jump = true;
   return inp;
 }
 
+// FLOATY BALL PHYSICS + SINGLE CLEAN SPIKE NOTIFICATION
 function updateBall(dt) {
   if (!ball.active) {
     ball.x = CW / 2;
@@ -1037,7 +1147,7 @@ function updateBall(dt) {
     ball.tipOffTimer -= dt;
     if (ball.tipOffTimer <= 0) {
       ball.active = true; ball.vx = 0;
-      ball.vy = (chosenViceCard && chosenViceCard.effect === "low_grav") ? -620 : -750;
+      ball.vy = (chosenViceCard && chosenViceCard.effect === "low_grav") ? -540 : -640;
       sfx.bodyBump();
     }
     return;
@@ -1050,18 +1160,22 @@ function updateBall(dt) {
     if (freezeWarningTimer > 0) freezeWarningTimer -= dt;
     if (freezeCooldown <= 0 && !isFrozen) {
       isFrozen = true; ball.vx = 0; ball.vy = 0; showToast("❄️ FROZEN! ❄️", 1.2);
-      setTimeout(() => { isFrozen = false; ball.vy = 280; freezeCooldown = 11.0; }, 1200);
+      setTimeout(() => { isFrozen = false; ball.vy = 220; freezeCooldown = 11.0; }, 1200);
     }
   }
   if (isFrozen) return;
 
-  let bGrav = 550;
-  if (chosenViceCard && chosenViceCard.effect === "low_grav") bGrav = 420;
-  if (chosenViceCard && chosenViceCard.effect === "heavy_ball") bGrav = 780;
+  let bGrav = 385; // Floaty classic beach ball feel!
+  if (chosenViceCard && chosenViceCard.effect === "low_grav") bGrav = 260;
+  if (chosenViceCard && chosenViceCard.effect === "heavy_ball") bGrav = 580;
 
-  ball.vx *= (1 - 0.03 * dt); ball.vy += bGrav * dt;
+  ball.vx *= (1 - 0.04 * dt); ball.vy += bGrav * dt;
+  // Cap maximum velocity so ball never glitches
+  const spd = Math.hypot(ball.vx, ball.vy);
+  if (spd > 820) { ball.vx = (ball.vx / spd) * 820; ball.vy = (ball.vy / spd) * 820; }
+
   ball.x += ball.vx * dt; ball.y += ball.vy * dt; ball.rot += (ball.vx / ball.r) * dt;
-  ball.trail.push({ x: ball.x, y: ball.y }); if (ball.trail.length > 10) ball.trail.shift();
+  ball.trail.push({ x: ball.x, y: ball.y }); if (ball.trail.length > 8) ball.trail.shift();
 
   if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx = -ball.vx * 0.85; }
   if (ball.x + ball.r > CW) { ball.x = CW - ball.r; ball.vx = -ball.vx * 0.85; }
@@ -1069,7 +1183,7 @@ function updateBall(dt) {
 
   const effNetY = (chosenViceCard && chosenViceCard.effect === "low_net") ? 620 : NET.y;
   if (ball.y + ball.r > effNetY && ball.x + ball.r > NET.x && ball.x - ball.r < NET.x + NET.w) {
-    if (ball.y < effNetY + 14) { ball.y = effNetY - ball.r; ball.vy = -Math.max(680, Math.abs(ball.vy) * 0.95); }
+    if (ball.y < effNetY + 14) { ball.y = effNetY - ball.r; ball.vy = -Math.max(540, Math.abs(ball.vy) * 0.92); }
     else { ball.vx = (ball.x < CW / 2) ? -Math.abs(ball.vx) * 0.85 : Math.abs(ball.vx) * 0.85; }
     sfx.bodyBump();
   }
@@ -1089,22 +1203,29 @@ function updateBall(dt) {
     const cx = Math.max(-bW, Math.min(bW, relX)), cy = Math.max(-bH, Math.min(bH, relY));
     const dx = relX - cx, dy = relY - cy, dSq = dx * dx + dy * dy;
     if (dSq < ball.r * ball.r) {
+      lastToucherIdx = i;
       const d = Math.sqrt(dSq) || 1, lnx = dx / d, lny = dy / d;
       const wC = Math.cos(p.angle), wS = Math.sin(p.angle);
       const nx = wC * lnx - wS * lny, ny = wS * lnx + wC * lny;
       ball.x += nx * (ball.r - d + 2); ball.y += ny * (ball.r - d + 2);
-      const pm = (chosenViceCard && chosenViceCard.effect === "pinball_wobble") ? 1.35 : 1.0;
+      const pm = (chosenViceCard && chosenViceCard.effect === "pinball_wobble") ? 1.25 : 1.0;
 
-      if (p.y < ball.y - 4 && p.vy > -50) {
-        ball.vy = Math.max(420, (p.vy * 1.4 + 320) * pm); ball.vx = p.vx * 0.5 + nx * 80; sfx.crushDown(); return;
+      if (p.y < ball.y - 4 && p.vy > -40) {
+        ball.vy = Math.max(360, (p.vy * 1.25 + 260) * pm); ball.vx = p.vx * 0.45 + nx * 70; sfx.crushDown(); return;
       }
-      if (Math.abs(p.angVel) > 3.0 && Math.abs(relX) > bW * 0.45) {
-        const hs = (580 + Math.abs(p.vx * 0.35) + Math.abs(p.angVel) * 56) * pm;
-        ball.vx = nx * (hs * 0.95) + p.vx * 0.4; ball.vy = Math.min(-280, ny * hs - 180);
-        sfx.clawSpike(); showToast("SPIKE! 🔥", 0.45); return;
+      if (Math.abs(p.angVel) > 3.5 && Math.abs(relX) > bW * 0.45) {
+        const hs = (510 + Math.abs(p.vx * 0.3) + Math.abs(p.angVel) * 42) * pm;
+        ball.vx = nx * (hs * 0.92) + p.vx * 0.35;
+        ball.vy = Math.min(-240, ny * hs - 140);
+        sfx.clawSpike();
+        if (spikeToastCooldown <= 0) { showToast("SPIKE! 🔥", 0.55); spikeToastCooldown = 1.4; }
+        return;
       }
-      if (Math.abs(relX) > bW * 0.65) { ball.vx = (Math.sign(relX) * 360 + p.vx * 0.4) * pm; ball.vy = -380 * pm; }
-      else { ball.vy = -480 * pm; ball.vx = ball.vx * 0.1 + p.vx * 0.15 + nx * 60; }
+      if (Math.abs(relX) > bW * 0.65) {
+        ball.vx = (Math.sign(relX) * 300 + p.vx * 0.35) * pm; ball.vy = -360 * pm;
+      } else {
+        ball.vy = -440 * pm; ball.vx = ball.vx * 0.1 + p.vx * 0.15 + nx * 55;
+      }
       sfx.bodyBump(); return;
     }
   }
@@ -1112,14 +1233,25 @@ function updateBall(dt) {
 
 function scorePoint(winnerTeam) {
   match.scores[winnerTeam - 1]++;
-  if (players[match.myPlayerIndex].team === winnerTeam) awardCoins(3, "Point");
+  if (players[lastToucherIdx] && players[lastToucherIdx].team === winnerTeam) {
+    players[lastToucherIdx].pointsScored++;
+  } else {
+    const firstOnTeam = players.find(p => p.team === winnerTeam);
+    if (firstOnTeam) firstOnTeam.pointsScored++;
+  }
+
+  const coinPerPt = (activeGameMode === "vice") ? 5 : 3;
+  if (players[match.myPlayerIndex].team === winnerTeam) awardCoins(coinPerPt, "Point");
+
   if (match.scores[winnerTeam - 1] >= 5) {
     match.sets[winnerTeam - 1]++; sfx.cheer();
     if (players[match.myPlayerIndex].team === winnerTeam) { profile.wins++; saveProfile(); }
     if (match.sets[winnerTeam - 1] >= 2) {
       match.over = true;
-      if (players[match.myPlayerIndex].team === winnerTeam) awardCoins(50, "Match Win!");
-      showToast(`TEAM ${winnerTeam} WINS THE MATCH! 🏆`, 3.5);
+      const winBonus = (activeGameMode === "vice") ? 75 : 50;
+      if (players[match.myPlayerIndex].team === winnerTeam) awardCoins(winBonus, "Match Win!");
+      settleBetWager();
+      showToast(`TEAM ${winnerTeam} WINS MATCH! 🏆`, 3.5);
       setTimeout(backToLobbyOrMenuFromMatch, 3500);
       return;
     }
@@ -1132,33 +1264,77 @@ function scorePoint(winnerTeam) {
   setTimeout(resetTipOff, 1200);
 }
 
+function settleBetWager() {
+  if (!activeWager || activeWager.amount <= 0) return;
+  let mvpIdx = 0;
+  for (let i = 1; i < 4; i++) if (players[i].pointsScored > players[mvpIdx].pointsScored) mvpIdx = i;
+  if (mvpIdx === activeWager.crabIdx) {
+    const payout = Math.floor(activeWager.amount * 2.5);
+    awardCoins(payout, `BET WON on ${players[mvpIdx].name}!`);
+  }
+  activeWager = { crabIdx: 0, amount: 0 };
+}
+
 function resetTipOff() {
   ball.active = false; ball.tipOffTimer = 0.9; ball.vx = 0; ball.vy = 0; ball.trail = []; ball.x = CW / 2;
   ball.y = ((chosenViceCard && chosenViceCard.effect === "low_net") ? 620 : NET.y) - ball.r;
   isFrozen = false; freezeCooldown = 8.0;
 }
 
+// ============================================================================
+// TSUNAMI 4-ZONE OVERHAUL + AUDREY PORTRAIT + TRANSPARENT MINIMAP
+// ============================================================================
+function drawAudreyPortrait() {
+  const ac = document.getElementById("audreyPortraitCanvas");
+  if (!ac) return;
+  const g = ac.getContext("2d");
+  g.fillStyle = "#0284c7"; g.fillRect(0, 0, 150, 120);
+  g.fillStyle = "#d50000"; g.fillRect(0, 0, 150, 20);
+  g.fillStyle = "#fff"; g.font = "bold 10px sans-serif"; g.fillText("LIVE ACTION NEWS 6", 18, 14);
+  // Blonde hair back
+  g.fillStyle = "#facc15"; g.strokeStyle = "#000"; g.lineWidth = 2;
+  g.beginPath(); g.arc(75, 58, 34, 0, Math.PI * 2); g.fill(); g.stroke();
+  // News Suit Blazer
+  g.fillStyle = "#dc2626"; g.fillRect(42, 85, 66, 35); g.strokeRect(42, 85, 66, 35);
+  // Crab Face + Blonde Bangs
+  g.fillStyle = "#fb7185"; g.beginPath(); g.ellipse(75, 72, 28, 18, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = "#facc15";
+  g.beginPath(); g.ellipse(54, 52, 16, 12, -0.3, 0, Math.PI * 2); g.ellipse(96, 52, 16, 12, 0.3, 0, Math.PI * 2); g.fill(); g.stroke();
+  // Eyestalks & Mic
+  g.fillStyle = "#000"; g.beginPath(); g.arc(64, 52, 4, 0, Math.PI * 2); cDot(g, 86, 52, 4);
+  g.fillStyle = "#e2e8f0"; g.fillRect(102, 76, 8, 35); g.fillStyle = "#111"; g.beginPath(); g.arc(106, 74, 8, 0, Math.PI * 2); g.fill();
+}
+function cDot(g, x, y, r) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+
 function startTsunamiMode() {
   PIER_PLATS.length = 0;
-  PIER_PLATS.push({ x: 0, w: 950 });
-  let curX = 1120;
+  PIER_PLATS.push({ x: 0, w: 900, y: FLOOR_Y, buoy: false });
+  let curX = 1080;
   while (curX < 19400) {
-    const w = 420 + Math.random() * 480;
-    PIER_PLATS.push({ x: curX, w });
-    curX += w + 150 + Math.random() * 90;
+    const zone = Math.floor(curX / 5000);
+    const w = Math.max(240, 520 - zone * 70 + Math.random() * 180);
+    const gap = 160 + zone * 32 + Math.random() * 80; // Harder, farther jumps as zones progress!
+    const elevY = (zone >= 2 && Math.random() < 0.45) ? FLOOR_Y - 75 : FLOOR_Y;
+    PIER_PLATS.push({ x: curX, w, y: elevY, buoy: zone === 2 && Math.random() < 0.3 });
+    curX += w + gap;
   }
-  PIER_PLATS.push({ x: 19600, w: 1200 });
-  tsunamiX = -320; tsunamiCameraX = 0;
-  players.forEach((p, idx) => { p.x = 180 + idx * 60; p.y = FLOOR_Y - 26; p.vx = 0; p.vy = 0; });
+  PIER_PLATS.push({ x: 19600, w: 1200, y: FLOOR_Y, buoy: false });
 
+  tsunamiX = -380; tsunamiCameraX = 0;
+  players.forEach((p, idx) => {
+    p.x = 180 + idx * 55; p.y = FLOOR_Y - 26; p.vx = 0; p.vy = 0;
+    p.lastSafeX = 180; p.eliminated = false; p.finished = false; p.finishTime = 0;
+  });
+
+  drawAudreyPortrait();
   match.paused = true;
   document.getElementById("newsCutsceneModal").classList.remove("hidden");
-  let rem = 12;
+  let rem = 15;
   const fill = document.getElementById("newsTimerFill");
   fill.style.width = "100%";
   if (tsunamiTimerId) clearInterval(tsunamiTimerId);
   tsunamiTimerId = setInterval(() => {
-    rem -= 0.1; fill.style.width = Math.max(0, (rem / 12) * 100) + "%";
+    rem -= 0.1; fill.style.width = Math.max(0, (rem / 15) * 100) + "%";
     if (rem <= 0) skipNewsCutscene();
   }, 100);
 }
@@ -1166,43 +1342,112 @@ function skipNewsCutscene() {
   if (tsunamiTimerId) { clearInterval(tsunamiTimerId); tsunamiTimerId = null; }
   document.getElementById("newsCutsceneModal").classList.add("hidden");
   match.paused = false; tsunamiStartMs = performance.now();
-  showToast("RUN EAST! 20,000 FT TO WAFFLE HOUSE! 🥞", 2.4);
+  showToast("RUN EAST! 4 ZONES TO WAFFLE HOUSE! 🥞", 2.4);
+}
+
+function renderTsunamiCanvas() {
+  // Camera follows local player or first surviving crab
+  let camTarget = players[match.myPlayerIndex];
+  if (camTarget.eliminated) camTarget = players.find(p => !p.eliminated) || camTarget;
+  tsunamiCameraX = Math.max(0, camTarget.x - 420);
+
+  const z = Math.min(3, Math.floor(camTarget.x / 5000));
+  const zonePalettes = [
+    { sky1: "#0ea5e9", sky2: "#bae6fd", sea: "#0369a1", name: "ZONE 1: BOARDWALK DOCKS" },
+    { sky1: "#4c1d95", sky2: "#f43f5e", sea: "#1e1b4b", name: "ZONE 2: VICE NEON CAUSEWAY" },
+    { sky1: "#0f172a", sky2: "#334155", sea: "#082f49", name: "ZONE 3: STORMY REEF CLIFFS" },
+    { sky1: "#78350f", sky2: "#fbbf24", sea: "#0c4a6e", name: "ZONE 4: WAFFLE BOULEVARD FINALE" }
+  ];
+  const pal = zonePalettes[z];
+
+  const skyG = ctx.createLinearGradient(0, 0, 0, FLOOR_Y);
+  skyG.addColorStop(0, pal.sky1); skyG.addColorStop(1, pal.sky2);
+  ctx.fillStyle = skyG; ctx.fillRect(0, 0, CW, CH);
+
+  // Parallax landmarks per zone
+  ctx.save();
+  ctx.fillStyle = z === 1 ? "rgba(255,0,127,0.22)" : "rgba(0,0,0,0.18)";
+  for (let bx = 0; bx < CW + 300; bx += 220) {
+    const px = ((bx - tsunamiCameraX * 0.25) % (CW + 300) + (CW + 300)) % (CW + 300) - 150;
+    ctx.fillRect(px, FLOOR_Y - 190 - (bx % 90), 110, 200);
+  }
+  ctx.restore();
+
+  // Animated Ocean Water
+  ctx.fillStyle = pal.sea; ctx.fillRect(0, FLOOR_Y, CW, CH - FLOOR_Y);
+  ctx.fillStyle = "rgba(255,255,255,0.25)";
+  for (let wx = 0; wx < CW; wx += 90) {
+    ctx.beginPath(); ctx.arc(wx + Math.sin(animTimer * 3 + wx) * 14, FLOOR_Y + 24, 24, Math.PI, 0); ctx.fill();
+  }
+
+  ctx.save(); ctx.translate(-tsunamiCameraX, 0);
+  PIER_PLATS.forEach(pl => {
+    if (pl.x + pl.w < tsunamiCameraX - 100 || pl.x > tsunamiCameraX + CW + 100) return;
+    ctx.fillStyle = z === 1 ? "#3b0764" : (z === 2 ? "#475569" : "#78350f");
+    ctx.fillRect(pl.x, pl.y, pl.w, 26);
+    ctx.strokeStyle = z === 1 ? "#00ffff" : "#000"; ctx.lineWidth = 3; ctx.strokeRect(pl.x, pl.y, pl.w, 26);
+    ctx.fillStyle = "#451a03"; ctx.fillRect(pl.x + 22, pl.y + 26, 16, CH - pl.y); ctx.fillRect(pl.x + pl.w - 38, pl.y + 26, 16, CH - pl.y);
+  });
+
+  // Waffle House Finale Building
+  ctx.fillStyle = "#ffd54f"; ctx.fillRect(19880, FLOOR_Y - 260, 440, 260);
+  ctx.strokeStyle = "#000"; ctx.lineWidth = 5; ctx.strokeRect(19880, FLOOR_Y - 260, 440, 260);
+  ctx.fillStyle = "#000"; ctx.fillRect(19920, FLOOR_Y - 220, 360, 75);
+  ctx.fillStyle = "#ffe600"; ctx.font = "900 30px Impact"; ctx.fillText("🥞 24/7 WAFFLE HOUSE 🥞", 19940, FLOOR_Y - 172);
+
+  players.forEach(p => {
+    if (p.eliminated) return;
+    drawPet(ctx, p.pet, p.x - 65, p.y + 22, animTimer);
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
+    if (p.spriteType === "doby") ctx.drawImage(dobyImg, -73, -29, 146, 58);
+    else drawVectorCrab(ctx, p);
+    drawFlushHat(ctx, p.hat, animTimer);
+    ctx.font = "900 13px sans-serif"; ctx.fillStyle = "#fff"; ctx.strokeStyle = "#000"; ctx.lineWidth = 3; ctx.textAlign = "center";
+    ctx.strokeText(p.name, 0, -46); ctx.fillText(p.name, 0, -46);
+    ctx.restore();
+  });
+
+  // Tsunami Mega Wave
+  ctx.fillStyle = "rgba(0,195,255,0.88)";
+  ctx.beginPath(); ctx.moveTo(tsunamiX - 360, CH); ctx.lineTo(tsunamiX - 360, 120);
+  ctx.quadraticCurveTo(tsunamiX + 120, 160, tsunamiX, CH); ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  // Zone + Distance HUD
+  ctx.fillStyle = "#ffe600"; ctx.strokeStyle = "#000"; ctx.lineWidth = 4;
+  ctx.font = "900 24px Impact";
+  ctx.strokeText(`${pal.name} · ${Math.floor(camTarget.x)} / 20,000 FT`, 20, 38);
+  ctx.fillText(`${pal.name} · ${Math.floor(camTarget.x)} / 20,000 FT`, 20, 38);
+
+  // TRANSPARENT TOP-RIGHT MINIMAP WITH RED DOTS FOR PLAYERS
+  const mw = 280, mh = 56, mx = CW - mw - 18, my = 16;
+  ctx.save();
+  ctx.fillStyle = "rgba(15, 23, 42, 0.52)"; ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.lineWidth = 2;
+  ctx.fillRect(mx, my, mw, mh); ctx.strokeRect(mx, my, mw, mh);
+  // Track & Zone ticks
+  ctx.strokeStyle = "rgba(255,255,255,0.35)";
+  ctx.beginPath(); ctx.moveTo(mx + 10, my + 34); ctx.lineTo(mx + mw - 10, my + 34); ctx.stroke();
+  // Tsunami wave indicator on minimap
+  const wavePx = mx + 10 + Math.max(0, Math.min(1, tsunamiX / 20000)) * (mw - 20);
+  ctx.fillStyle = "rgba(0, 229, 255, 0.55)"; ctx.fillRect(mx + 2, my + 2, Math.max(0, wavePx - mx - 2), mh - 4);
+  // Waffle Goal dot
+  ctx.fillStyle = "#ffe600"; ctx.fillRect(mx + mw - 14, my + 24, 8, 18);
+  // Player Red Dots (and bright highlight ring for local player)
+  players.forEach((p, idx) => {
+    if (p.eliminated) return;
+    const px = mx + 10 + Math.max(0, Math.min(1, p.x / 20000)) * (mw - 20);
+    ctx.fillStyle = "#ff1744";
+    ctx.beginPath(); ctx.arc(px, my + 34, idx === match.myPlayerIndex ? 6 : 4.5, 0, Math.PI * 2); ctx.fill();
+    if (idx === match.myPlayerIndex) {
+      ctx.strokeStyle = "#ffe600"; ctx.lineWidth = 2; ctx.stroke();
+    }
+  });
+  ctx.fillStyle = "#fff"; ctx.font = "bold 10px sans-serif"; ctx.fillText("COASTLINE MINIMAP (20K FT)", mx + 10, my + 14);
+  ctx.restore();
 }
 
 function renderMatchCanvas() {
-  if (activeGameMode === "tsunami") {
-    const myP = players[match.myPlayerIndex];
-    tsunamiCameraX = Math.max(0, myP.x - 420);
-    ctx.fillStyle = "#1e293b"; ctx.fillRect(0, 0, CW, CH);
-    ctx.fillStyle = "#0369a1"; ctx.fillRect(0, FLOOR_Y, CW, CH - FLOOR_Y);
-
-    ctx.save(); ctx.translate(-tsunamiCameraX, 0);
-    PIER_PLATS.forEach(pl => {
-      ctx.fillStyle = "#78350f"; ctx.fillRect(pl.x, FLOOR_Y, pl.w, 26);
-      ctx.fillStyle = "#451a03"; ctx.fillRect(pl.x + 20, FLOOR_Y + 26, 18, 90); ctx.fillRect(pl.x + pl.w - 38, FLOOR_Y + 26, 18, 90);
-    });
-    ctx.fillStyle = "#ffd54f"; ctx.fillRect(19900, FLOOR_Y - 240, 420, 240);
-    ctx.fillStyle = "#000"; ctx.font = "900 32px Impact"; ctx.fillText("🥞 24/7 WAFFLE HOUSE 🥞", 19935, FLOOR_Y - 120);
-
-    players.forEach(p => {
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-      if (p.spriteType === "doby") ctx.drawImage(dobyImg, -73, -29, 146, 58);
-      else drawVectorCrab(ctx, p);
-      drawFlushHat(ctx, p.hat, animTimer);
-      ctx.font = "900 13px sans-serif"; ctx.fillStyle = "#fff"; ctx.textAlign = "center";
-      ctx.fillText(p.name, 0, -44);
-      ctx.restore();
-    });
-
-    ctx.fillStyle = "rgba(0,180,255,0.85)";
-    ctx.beginPath(); ctx.moveTo(tsunamiX - 300, CH); ctx.lineTo(tsunamiX - 300, 140);
-    ctx.quadraticCurveTo(tsunamiX + 90, 180, tsunamiX, CH); ctx.closePath(); ctx.fill();
-    ctx.restore();
-
-    ctx.fillStyle = "#ffe600"; ctx.font = "900 28px Impact";
-    ctx.fillText(`DISTANCE: ${Math.floor(myP.x)} / 20,000 FT`, 24, 42);
-    return;
-  }
+  if (activeGameMode === "tsunami") { renderTsunamiCanvas(); return; }
 
   const isVice = activeGameMode === "vice";
   if (isVice) {
@@ -1218,9 +1463,7 @@ function renderMatchCanvas() {
 
   proceduralClouds.forEach(c => {
     c.x += c.driftSpd * 0.016; if (c.x > CW + 80) c.x = -80;
-    ctx.fillStyle = isVice ? "#f8bbd0" : "#fff"; ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.arc(c.x + 28, c.y + 6, c.r * 0.75, 0, Math.PI * 2);
-    ctx.arc(c.x - 28, c.y + 8, c.r * 0.7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    drawCleanCloud(ctx, c.x, c.y, c.r, isVice ? "#f8bbd0" : "#ffffff");
   });
 
   ctx.fillStyle = isVice ? "#ff007f" : "#ffd600";
@@ -1256,14 +1499,7 @@ function renderMatchCanvas() {
     ctx.restore();
   });
 
-  ctx.save(); ctx.translate(ball.x, ball.y);
-  if (isFrozen) { ctx.fillStyle = "rgba(128,222,234,0.75)"; ctx.fillRect(-30, -30, 60, 60); }
-  ctx.rotate(ball.rot);
-  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, 0, ball.r, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = isVice ? "#00e5ff" : "#0088cc"; ctx.beginPath(); ctx.arc(0, 0, ball.r, -0.65, 0.65); ctx.lineTo(0, 0); ctx.fill();
-  ctx.fillStyle = isVice ? "#ff007f" : "#ffcc00"; ctx.beginPath(); ctx.arc(0, 0, ball.r, 1.45, 2.75); ctx.lineTo(0, 0); ctx.fill();
-  ctx.strokeStyle = "#111"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, 0, ball.r, 0, Math.PI * 2); ctx.stroke();
-  ctx.restore();
+  drawBeachBall(ctx, isVice);
 
   const c1 = isVice ? "#00ffff" : "#0288d1", c2 = isVice ? "#ff007f" : "#d50000";
   ctx.save(); ctx.translate(CW / 2, FLOOR_Y + 52);
@@ -1277,6 +1513,9 @@ function renderMatchCanvas() {
   ctx.restore();
 }
 
+// ============================================================================
+// NAVIGATION, BETTING & MATCH LAUNCH
+// ============================================================================
 function hideAllPanels() {
   document.getElementById("mainContainer").classList.remove("playing-lock");
   ["menuPanel","socialLobbyModal","submodeModal","viceVoteModal","lockerModal","leaderboardModal","crabchatModal","crabvilleModal","game-section","newsCutsceneModal","movieCreditsModal"].forEach(id => {
@@ -1292,13 +1531,35 @@ function showSubmodeSelect(ctxMode) {
   sfx.init(); pendingModeContext = ctxMode;
   hideAllPanels();
   document.getElementById("submodeModal").classList.remove("hidden");
+
+  // Populate Betting Select with actual match players
+  const betSel = document.getElementById("betCrabSelect");
+  betSel.innerHTML = players.map((p, idx) => `<option value="${idx}">${p.name} (Team ${p.team})</option>`).join("");
+
   const lockGuests = (ctxMode === "online" && !isHost);
   ["standardModeBtn","viceModeBtn","tsunamiModeBtn"].forEach(id => document.getElementById(id).disabled = lockGuests);
-  document.getElementById("submodeSubtitle").innerText = lockGuests ? "Waiting for Host to choose match style..." : "Select your game environment and ruleset";
+  document.getElementById("submodeSubtitle").innerText = lockGuests ? "Waiting for Host to choose match style..." : "Select your game environment & place a CrabCoin bet!";
+}
+
+function lockInWager() {
+  const amt = parseInt(document.getElementById("betAmountSelect").value || "0", 10);
+  const idx = parseInt(document.getElementById("betCrabSelect").value || "0", 10);
+  if (amt > 0) {
+    if (profile.crabCoins >= amt) {
+      awardCoins(-amt);
+      activeWager = { crabIdx: idx, amount: amt };
+    } else {
+      showToast("Not enough coins for that bet! Playing with 0 CC bet.", 1.6);
+      activeWager = { crabIdx: 0, amount: 0 };
+    }
+  } else {
+    activeWager = { crabIdx: 0, amount: 0 };
+  }
 }
 
 function selectGameSubmode(mode) {
   sfx.init(); activeGameMode = mode;
+  lockInWager();
   document.getElementById("submodeModal").classList.add("hidden");
   if (mode === "vice") {
     currentDrawnCards = [...ALL_VICE_CARDS].sort(() => 0.5 - Math.random()).slice(0, 3);
@@ -1384,6 +1645,7 @@ function launchGame() {
       if (idx !== 0) { p.name = idx === 1 ? "BOT BLUE" : `BOT RED ${idx - 1}`; p.spriteType = "crab"; p.colorway = "classic"; p.pet = "none"; }
     }
     p.x = startX[idx]; p.y = FLOOR_Y - 26; p.vx = 0; p.vy = 0; p.angle = 0; p.angVel = 0;
+    p.pointsScored = 0; p.eliminated = false; p.finished = false;
   });
 
   hideAllPanels();
@@ -1422,6 +1684,9 @@ function quitToMenu() {
   closeAllPanelsToMenu();
 }
 
+// ============================================================================
+// WEBRTC MULTIPLAYER
+// ============================================================================
 let peer = null, isHost = false;
 const peerConnections = [], peersConnected = [true, false, false, false], remoteInputs = [{},{},{},{}];
 const PEER_CFG = { config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] } };
@@ -1434,17 +1699,11 @@ function openOnlineLobby() {
 
 function populateLobbyDropdowns() {
   const hs = document.getElementById("hatSelect");
-  hs.innerHTML = profile.ownedHats.map(id => {
-    const it = CATALOG.hats.find(x => x.id === id);
-    return `<option value="${id}">${it ? it.name : id}</option>`;
-  }).join("");
+  hs.innerHTML = profile.ownedHats.map(id => { const it = CATALOG.hats.find(x => x.id === id); return `<option value="${id}">${it ? it.name : id}</option>`; }).join("");
   hs.value = profile.hat;
 
   const ps = document.getElementById("petSelect");
-  ps.innerHTML = profile.ownedPets.map(id => {
-    const it = CATALOG.pets.find(x => x.id === id);
-    return `<option value="${id}">${it ? it.name : id}</option>`;
-  }).join("");
+  ps.innerHTML = profile.ownedPets.map(id => { const it = CATALOG.pets.find(x => x.id === id); return `<option value="${id}">${it ? it.name : id}</option>`; }).join("");
   ps.value = profile.pet;
 }
 
@@ -1557,6 +1816,7 @@ function joinRoom() {
       } else if (data.type === "SYNC") {
         data.players.forEach((sp, i) => {
           players[i].x = sp.x; players[i].y = sp.y; players[i].angle = sp.angle; players[i].team = sp.team;
+          players[i].eliminated = sp.eliminated; players[i].finished = sp.finished;
         });
         ball.x = data.ball.x; ball.y = data.ball.y; ball.rot = data.ball.rot;
         match.scores = data.scores; match.sets = data.sets; isFrozen = data.isFrozen; tsunamiX = data.tsunamiX;
@@ -1633,7 +1893,7 @@ function broadcastStartGame() { peerConnections.forEach(c => { if (c && c.open) 
 function broadcastGameState() {
   const msg = {
     type: "SYNC",
-    players: players.map(p => ({ x: p.x, y: p.y, angle: p.angle, team: p.team })),
+    players: players.map(p => ({ x: p.x, y: p.y, angle: p.angle, team: p.team, eliminated: p.eliminated, finished: p.finished })),
     ball: { x: ball.x, y: ball.y, rot: ball.rot },
     scores: match.scores, sets: match.sets, isFrozen, tsunamiX
   };
@@ -1652,9 +1912,10 @@ function copyRoomLink() {
   setTimeout(() => document.getElementById("copyLinkBtn").innerText = "COPY JOIN LINK", 1500);
 }
 
-function openBagShop() {
-  hideAllPanels(); document.getElementById("lockerModal").classList.remove("hidden"); renderShopUI();
-}
+// ============================================================================
+// BEACH BAG, SHOP & LEADERBOARDS
+// ============================================================================
+function openBagShop() { hideAllPanels(); document.getElementById("lockerModal").classList.remove("hidden"); renderShopUI(); }
 function renderShopUI() {
   updateCoinUI();
   document.getElementById("careerWins").innerText = profile.wins;
@@ -1682,7 +1943,7 @@ function renderShopUI() {
       btn.onclick = () => {
         if (owned) { profile[eqKey] = item.id; sfx.blip(); }
         else if (profile.crabCoins >= item.price) { profile.crabCoins -= item.price; profile[ownedKey].push(item.id); profile[eqKey] = item.id; sfx.cheer(); }
-        else { alert("Not enough CrabCoins! Play Volleyball to earn more."); return; }
+        else { alert("Not enough CrabCoins! Play Volleyball or bet to earn more."); return; }
         saveProfile(); applyProfileToLocalPlayer(); renderShopUI();
       };
       card.appendChild(btn); grid.appendChild(card);
@@ -1707,6 +1968,9 @@ function openLeaderboard() {
   document.getElementById("leaderboardBody").innerHTML = rows.map((r, i) => `<tr><td>#${i+1}</td><td><b>${r.name}</b></td><td>${r.esc}</td><td>${r.wins}</td><td>${r.coins} CC</td></tr>`).join("");
 }
 
+// ============================================================================
+// CRABCHAT P2P DRAWING BOARD
+// ============================================================================
 const ccCanvas = document.getElementById("crabchatCanvas"), ccCtx = ccCanvas.getContext("2d");
 let ccInk = "#102a43", ccDrawing = false, ccPeer = null, ccConn = null;
 function openCrabChatModal() { hideAllPanels(); document.getElementById("crabchatModal").classList.remove("hidden"); clearChatPad(); }
@@ -1739,8 +2003,11 @@ function joinCrabChat() {
   ccPeer.on("open", () => { ccConn = ccPeer.connect(code); ccConn.on("open", () => document.getElementById("crabchatRoomLabel").innerText = code); ccConn.on("data", d => { if (d.type === "CHAT") addChatFeed(d.author, d.text, d.img); }); });
 }
 
+// ============================================================================
+// CRABVILLE 2.5D DIMENSIONAL VILLAGE, VECTOR FURNITURE & DRAG-AND-DROP HOUSES
+// ============================================================================
 const cvCanvas = document.getElementById("crabvilleCanvas"), cvCtx = cvCanvas.getContext("2d");
-let cvZone = "plaza";
+let cvZone = "plaza", draggedFurniture = null;
 const waddler = { x: 640, y: 520, tx: 640, ty: 520, emote: "", emoteT: 0, speech: "", speechT: 0 };
 
 function openCrabville() { hideAllPanels(); document.getElementById("crabvilleModal").classList.remove("hidden"); travelZone("plaza"); }
@@ -1748,24 +2015,76 @@ function closeCrabville() { sfx.stopMusic(); closeAllPanelsToMenu(); }
 function travelZone(z) {
   cvZone = z; waddler.x = 640; waddler.y = 520; waddler.tx = 640; waddler.ty = 520;
   document.getElementById("rpgDialogueBox").classList.add("hidden");
-  const titles = { plaza: "🌴 TOWN PLAZA", diner: "🥞 24/7 WAFFLE DINER", beach: "🏖️ BEACH & PIER", nightclub: "🪩 CRAB RAVE NIGHTCLUB", house: `🏠 MY ${profile.house.replace("_"," ").toUpperCase()}` };
+  const titles = { plaza: "🌴 TOWN PLAZA", diner: "🥞 24/7 WAFFLE DINER", beach: "🏖️ LIGHTHOUSE & PIER", nightclub: "🪩 CRAB RAVE NIGHTCLUB", house: `🏠 MY ${profile.house.replace("_"," ").toUpperCase()}` };
   document.getElementById("cvTitle").innerText = "CRABVILLE: " + (titles[z] || z);
   document.getElementById("furnitureBar").classList.toggle("hidden", z !== "house");
   if (z === "house") renderFurnitureTray();
   if (z === "nightclub") sfx.startRaveBeat(); else sfx.stopMusic();
 }
+
+// INVENTORY-BASED FURNITURE (BUY ONCE, PLACE/TOGGLE FREE, DRAG TO MOVE!)
 function renderFurnitureTray() {
   const box = document.getElementById("furnitureTrayBtns"); box.innerHTML = "";
   CATALOG.furniture.forEach(f => {
+    const owned = profile.ownedFurniture.includes(f.id);
+    const placed = profile.homeItems.some(it => it.id === f.id);
     const b = document.createElement("button"); b.style.fontSize = "11px"; b.style.padding = "4px 8px";
-    b.innerText = `${f.icon} ${f.name} (${f.price} CC)`;
+    if (!owned) {
+      b.innerText = `BUY ${f.name} (${f.price} CC)`;
+      b.style.background = "#fde047";
+    } else if (placed) {
+      b.innerText = `✔ ${f.name} (REMOVE)`;
+      b.style.background = "#86efac";
+    } else {
+      b.innerText = `+ PLACE ${f.name}`;
+      b.style.background = "#bae6fd";
+    }
     b.onclick = () => {
-      if (profile.crabCoins < f.price) { showDialogue("🏠", "House Decorator", `You need ${f.price} CC to place ${f.name}!`); return; }
-      awardCoins(-f.price); profile.homeItems.push({ id: f.id, x: waddler.x, y: waddler.y }); saveProfile(); sfx.blip();
+      if (!owned) {
+        if (profile.crabCoins < f.price) { showDialogue("🏠", "House Decorator", `You need ${f.price} CC to buy ${f.name}!`); return; }
+        awardCoins(-f.price); profile.ownedFurniture.push(f.id);
+        profile.homeItems.push({ id: f.id, x: 640, y: 500 });
+      } else if (placed) {
+        profile.homeItems = profile.homeItems.filter(it => it.id !== f.id);
+      } else {
+        profile.homeItems.push({ id: f.id, x: 640, y: 500 });
+      }
+      saveProfile(); renderFurnitureTray(); sfx.blip();
     };
     box.appendChild(b);
   });
 }
+
+function drawVectorFurniture(c, id, x, y) {
+  c.save(); c.translate(x, y);
+  c.fillStyle = "rgba(0,0,0,0.22)"; c.beginPath(); c.ellipse(0, 12, 34, 9, 0, 0, Math.PI * 2); c.fill();
+  if (id === "palm_mat") {
+    c.fillStyle = "#14b8a6"; c.strokeStyle = "#134e4a"; c.lineWidth = 3;
+    c.beginPath(); c.ellipse(0, 0, 56, 20, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = "#facc15"; c.beginPath(); c.ellipse(0, 0, 36, 11, 0, 0, Math.PI * 2); c.fill();
+  } else if (id === "surfboard") {
+    c.fillStyle = "#06b6d4"; c.strokeStyle = "#000"; c.lineWidth = 3;
+    c.beginPath(); c.ellipse(0, -34, 16, 46, 0.15, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = "#f43f5e"; c.fillRect(-3, -72, 6, 74);
+  } else if (id === "lava_lamp") {
+    c.fillStyle = "#334155"; c.fillRect(-14, -8, 28, 16);
+    c.fillStyle = "#ec4899"; c.strokeStyle = "#000"; c.lineWidth = 2.5;
+    c.beginPath(); c.moveTo(-10, -8); c.lineTo(-5, -52); c.lineTo(5, -52); c.lineTo(10, -8); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = "#fef08a"; c.beginPath(); c.arc(0, -28 + Math.sin(animTimer * 2) * 8, 5, 0, Math.PI * 2); c.fill();
+  } else if (id === "arcade_cab") {
+    c.fillStyle = "#1e1b4b"; c.strokeStyle = "#000"; c.lineWidth = 3;
+    c.fillRect(-24, -78, 48, 86); c.strokeRect(-24, -78, 48, 86);
+    c.fillStyle = "#00ffff"; c.fillRect(-18, -62, 36, 26);
+    c.fillStyle = "#ff007f"; c.fillRect(-18, -75, 36, 10);
+  } else if (id === "disco_ball") {
+    c.strokeStyle = "#cbd5e1"; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -140); c.lineTo(0, -70); c.stroke();
+    c.fillStyle = "#e2e8f0"; c.strokeStyle = "#000"; c.beginPath(); c.arc(0, -54, 22, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = `hsla(${(animTimer * 180) % 360},100%,65%,0.65)`;
+    c.beginPath(); c.arc(-6, -60, 5, 0, Math.PI * 2); c.arc(8, -50, 5, 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+}
+
 function showDialogue(avatar, speaker, text, options = []) {
   document.getElementById("rpgAvatar").innerText = avatar; document.getElementById("rpgSpeaker").innerText = speaker;
   document.getElementById("rpgText").innerText = text;
@@ -1779,22 +2098,31 @@ function showDialogue(avatar, speaker, text, options = []) {
   document.getElementById("rpgDialogueBox").classList.remove("hidden");
 }
 
-cvCanvas.addEventListener("pointerdown", (e) => {
+function getCvPos(e) {
   const r = cvCanvas.getBoundingClientRect();
-  const cx = (e.clientX - r.left) * (cvCanvas.width / r.width), cy = (e.clientY - r.top) * (cvCanvas.height / r.height);
+  return { x: (e.clientX - r.left) * (cvCanvas.width / r.width), y: (e.clientY - r.top) * (cvCanvas.height / r.height) };
+}
+cvCanvas.addEventListener("pointerdown", (e) => {
+  const { x: cx, y: cy } = getCvPos(e);
+  if (cvZone === "house") {
+    for (let i = profile.homeItems.length - 1; i >= 0; i--) {
+      const it = profile.homeItems[i];
+      if (Math.hypot(cx - it.x, cy - (it.y - 25)) < 48) { draggedFurniture = it; return; }
+    }
+  }
   if (cvZone === "plaza") {
-    if (cx > 160 && cx < 440 && cy > 160 && cy < 400) {
+    if (cx > 140 && cx < 450 && cy > 140 && cy < 410) {
       const opts = CATALOG.pets.filter(p => p.price > 0).map(p => ({
         label: `Adopt ${p.name} (${p.price} CC)`,
         action: () => {
           if (profile.ownedPets.includes(p.id)) { profile.pet = p.id; saveProfile(); showDialogue("🏄", "Brodie", `Equipped ${p.name}!`); }
           else if (profile.crabCoins >= p.price) { awardCoins(-p.price); profile.ownedPets.push(p.id); profile.pet = p.id; saveProfile(); showDialogue("🏄", "Brodie", `Righteous! ${p.name} is now following you!`); }
-          else showDialogue("🏄", "Brodie", `You need ${p.price} CC, dude! Play Volleyball to earn more!`);
+          else showDialogue("🏄", "Brodie", `You need ${p.price} CC, dude! Play Volleyball or bet to earn more!`);
         }
       }));
       showDialogue("🏄", "Brodie's Surf & Pet Shack", "Duuude! Adopt a Pet Worm or grab fresh gear!", opts); return;
     }
-    if (cx > 840 && cx < 1120 && cy > 160 && cy < 400) {
+    if (cx > 830 && cx < 1140 && cy > 140 && cy < 410) {
       const opts = CATALOG.houses.map(h => ({
         label: `${h.icon} ${h.name} (${h.price} CC)`,
         action: () => {
@@ -1805,15 +2133,24 @@ cvCanvas.addEventListener("pointerdown", (e) => {
       }));
       showDialogue("🏠", "Shell Real Estate", "Upgrade your Beach House residence:", opts); return;
     }
-    if (Math.hypot(cx - 640, cy - 480) < 95) {
+    if (Math.hypot(cx - 640, cy - 480) < 105) {
       if (profile.crabCoins >= 1) { awardCoins(-1); waddler.speech = "Made a wish! 🌊"; waddler.speechT = 2.5; sfx.blip(); } return;
     }
-  } else if (cvZone === "diner" && cy > 230 && cy < 370) {
+  } else if (cvZone === "diner" && cy > 210 && cy < 370) {
     awardCoins(5); waddler.speech = "Flipped a golden waffle! (+5 CC) 🥞"; waddler.speechT = 2.5; sfx.cheer(); return;
-  } else if (cvZone === "beach" && cx > 580 && cy > 380 && cy < 520) {
+  } else if (cvZone === "beach" && cx > 460 && cy > 380 && cy < 520) {
     awardCoins(3); waddler.speech = "Caught a shiny reef shell! (+3 CC) 🐚"; waddler.speechT = 2.5; sfx.blip(); return;
   }
   waddler.tx = cx; waddler.ty = Math.max(330, Math.min(660, cy));
+});
+cvCanvas.addEventListener("pointermove", (e) => {
+  if (!draggedFurniture) return;
+  const { x, y } = getCvPos(e);
+  draggedFurniture.x = Math.max(80, Math.min(1200, x));
+  draggedFurniture.y = Math.max(360, Math.min(680, y));
+});
+window.addEventListener("pointerup", () => {
+  if (draggedFurniture) { draggedFurniture = null; saveProfile(); }
 });
 
 function triggerEmote(em) { waddler.emote = em; waddler.emoteT = 3.0; sfx.blip(); }
@@ -1828,13 +2165,28 @@ function verifyAdminPass(s) {
 function openAdminPrompt() {
   const p = prompt("Enter Admin Passphrase:");
   if (!p || !verifyAdminPass(p)) { alert("Access Denied."); return; }
-  const c = prompt("ADMIN AUTHENTICATED!\n1. +5,000 CrabCoins\n2. Unlock All Hats/Pets/Skins/Houses\nEnter 1 or 2:");
+  const c = prompt("ADMIN AUTHENTICATED!\n1. +5,000 CrabCoins\n2. Unlock All Cosmetics, Pets, Houses & Furniture\nEnter 1 or 2:");
   if (c === "1") awardCoins(5000);
   else if (c === "2") {
     profile.ownedHats = CATALOG.hats.map(x => x.id); profile.ownedColorways = CATALOG.colorways.map(x => x.id);
     profile.ownedClaws = CATALOG.claws.map(x => x.id); profile.ownedPets = CATALOG.pets.map(x => x.id);
-    profile.ownedHouses = CATALOG.houses.map(x => x.id); saveProfile(); alert("All cosmetics unlocked!");
+    profile.ownedHouses = CATALOG.houses.map(x => x.id); profile.ownedFurniture = CATALOG.furniture.map(x => x.id);
+    saveProfile(); alert("All cosmetics, pets, houses & furniture unlocked!");
   }
+}
+
+function drawPalmTree(c, x, y) {
+  c.save(); c.translate(x, y);
+  c.strokeStyle = "#5d4037"; c.lineWidth = 14; c.lineCap = "round";
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(18, -70, 8, -130); c.stroke();
+  c.translate(8, -130);
+  c.fillStyle = "#16a34a"; c.strokeStyle = "#052e16"; c.lineWidth = 3;
+  [-0.9, -0.35, 0.25, 0.85, 2.4, 2.9].forEach(ang => {
+    c.save(); c.rotate(ang);
+    c.beginPath(); c.ellipse(34, 0, 38, 12, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+  });
+  c.restore();
 }
 
 function renderCrabville(dt) {
@@ -1845,46 +2197,107 @@ function renderCrabville(dt) {
   if (waddler.speechT > 0) waddler.speechT -= dt;
 
   if (cvZone === "plaza") {
-    cvCtx.fillStyle = "#38bdf8"; cvCtx.fillRect(0, 0, 1280, 300);
-    cvCtx.fillStyle = "#fef08a"; cvCtx.fillRect(0, 300, 1280, 420);
-    cvCtx.fillStyle = "#78350f"; cvCtx.fillRect(170, 180, 260, 200);
-    cvCtx.fillStyle = "#ffe600"; cvCtx.font = "900 18px Impact"; cvCtx.fillText("🏄 BRODIE'S PET & SURF SHOP", 185, 210);
-    cvCtx.fillStyle = "#0f766e"; cvCtx.fillRect(850, 180, 260, 200);
-    cvCtx.fillStyle = "#ffe600"; cvCtx.fillText("🏠 SHELL REAL ESTATE", 885, 210);
-    cvCtx.fillStyle = "#06b6d4"; cvCtx.beginPath(); cvCtx.ellipse(640, 480, 95, 42, 0, 0, Math.PI * 2); cvCtx.fill();
-    cvCtx.fillStyle = "#fff"; cvCtx.font = "bold 12px sans-serif"; cvCtx.fillText("WISHING FOUNTAIN", 580, 485);
+    const sky = cvCtx.createLinearGradient(0, 0, 0, 290);
+    sky.addColorStop(0, "#0284c7"); sky.addColorStop(1, "#bae6fd");
+    cvCtx.fillStyle = sky; cvCtx.fillRect(0, 0, 1280, 290);
+    drawCleanCloud(cvCtx, 240, 80, 26, "#fff"); drawCleanCloud(cvCtx, 980, 75, 28, "#fff");
+    cvCtx.fillStyle = "#0369a1"; cvCtx.fillRect(0, 210, 1280, 90);
+    cvCtx.fillStyle = "#e0f2fe"; cvCtx.fillRect(0, 292, 1280, 8);
+
+    const plazaGrad = cvCtx.createLinearGradient(0, 300, 0, 720);
+    plazaGrad.addColorStop(0, "#fef08a"); plazaGrad.addColorStop(1, "#eab308");
+    cvCtx.fillStyle = plazaGrad; cvCtx.fillRect(0, 300, 1280, 420);
+    cvCtx.strokeStyle = "rgba(161,98,7,0.28)"; cvCtx.lineWidth = 2;
+    for (let py = 320; py < 720; py += 40) {
+      for (let px = (py % 80 === 0 ? 0 : 30); px < 1280; px += 60) cvCtx.strokeRect(px, py, 56, 36);
+    }
+
+    drawPalmTree(cvCtx, 95, 310); drawPalmTree(cvCtx, 1185, 310);
+
+    // Brodie's Surf & Pet Shack (2.5D Dimensional Wood Cabin + Thatch Roof + Porch)
+    cvCtx.fillStyle = "rgba(0,0,0,0.22)"; cvCtx.fillRect(155, 385, 295, 22);
+    cvCtx.fillStyle = "#78350f"; cvCtx.strokeStyle = "#451a03"; cvCtx.lineWidth = 4;
+    cvCtx.fillRect(160, 200, 280, 190); cvCtx.strokeRect(160, 200, 280, 190);
+    for (let wy = 225; wy < 390; wy += 24) { cvCtx.beginPath(); cvCtx.moveTo(160, wy); cvCtx.lineTo(440, wy); cvCtx.stroke(); }
+    cvCtx.fillStyle = "#15803d"; cvCtx.beginPath(); cvCtx.moveTo(135, 205); cvCtx.lineTo(300, 120); cvCtx.lineTo(465, 205); cvCtx.closePath(); cvCtx.fill(); cvCtx.stroke();
+    cvCtx.fillStyle = "#0f172a"; cvCtx.fillRect(195, 240, 210, 72);
+    cvCtx.fillStyle = "#ffe600"; cvCtx.font = "900 18px Impact"; cvCtx.fillText("🏄 BRODIE'S PET & SURF", 210, 270);
+    cvCtx.fillStyle = "#38bdf8"; cvCtx.font = "bold 12px sans-serif"; cvCtx.fillText("TAP TO ADOPT PETS!", 238, 294);
+
+    // Shell Real Estate Villa
+    cvCtx.fillStyle = "rgba(0,0,0,0.22)"; cvCtx.fillRect(835, 385, 295, 22);
+    cvCtx.fillStyle = "#0f766e"; cvCtx.strokeStyle = "#134e4a"; cvCtx.fillRect(840, 200, 280, 190); cvCtx.strokeRect(840, 200, 280, 190);
+    cvCtx.fillStyle = "#be123c"; cvCtx.beginPath(); cvCtx.moveTo(815, 205); cvCtx.lineTo(980, 120); cvCtx.lineTo(1145, 205); cvCtx.closePath(); cvCtx.fill(); cvCtx.stroke();
+    cvCtx.fillStyle = "#fff"; cvCtx.fillRect(875, 240, 210, 72); cvCtx.strokeRect(875, 240, 210, 72);
+    cvCtx.fillStyle = "#0f766e"; cvCtx.font = "900 18px Impact"; cvCtx.fillText("🏠 SHELL REAL ESTATE", 895, 270);
+    cvCtx.fillStyle = "#be123c"; cvCtx.font = "bold 12px sans-serif"; cvCtx.fillText("UPGRADE BEACH HOUSE", 910, 294);
+
+    // 3D Stone Wishing Fountain
+    cvCtx.fillStyle = "rgba(0,0,0,0.2)"; cvCtx.beginPath(); cvCtx.ellipse(640, 495, 118, 48, 0, 0, Math.PI * 2); cvCtx.fill();
+    cvCtx.fillStyle = "#94a3b8"; cvCtx.strokeStyle = "#475569"; cvCtx.lineWidth = 4;
+    cvCtx.beginPath(); cvCtx.ellipse(640, 480, 112, 46, 0, 0, Math.PI * 2); cvCtx.fill(); cvCtx.stroke();
+    cvCtx.fillStyle = "#06b6d4"; cvCtx.beginPath(); cvCtx.ellipse(640, 476, 94, 34, 0, 0, Math.PI * 2); cvCtx.fill();
+    cvCtx.fillStyle = "rgba(255,255,255,0.65)"; cvCtx.beginPath(); cvCtx.arc(640, 472, 12 + Math.sin(animTimer * 6) * 4, 0, Math.PI * 2); cvCtx.fill();
+    cvCtx.fillStyle = "#fff"; cvCtx.font = "bold 12px sans-serif"; cvCtx.fillText("WISHING FOUNTAIN", 582, 514);
   } else if (cvZone === "diner") {
     cvCtx.fillStyle = "#1e1b4b"; cvCtx.fillRect(0, 0, 1280, 320);
     for (let y = 320; y < 720; y += 50) for (let x = 0; x < 1280; x += 50) {
       cvCtx.fillStyle = ((x / 50 + y / 50) % 2 === 0) ? "#f8fafc" : "#0f172a"; cvCtx.fillRect(x, y, 50, 50);
     }
-    cvCtx.fillStyle = "#e2e8f0"; cvCtx.fillRect(200, 240, 880, 110);
-    cvCtx.fillStyle = "#000"; cvCtx.font = "900 26px Impact"; cvCtx.fillText("🥞 CLICK COUNTER TO FLIP WAFFLES (+5 CC) 🥞", 360, 305);
+    cvCtx.fillStyle = "#dc2626"; cvCtx.fillRect(180, 100, 920, 75);
+    cvCtx.fillStyle = "#ffe600"; cvCtx.font = "900 32px Impact"; cvCtx.fillText("🥞 24-HOUR ALL-NIGHT WAFFLE DINER 🥞", 370, 150);
+    cvCtx.fillStyle = "#e2e8f0"; cvCtx.strokeStyle = "#64748b"; cvCtx.lineWidth = 4;
+    cvCtx.fillRect(200, 235, 880, 105); cvCtx.strokeRect(200, 235, 880, 105);
+    for (let sx = 260; sx < 1040; sx += 110) {
+      cvCtx.fillStyle = "#ef4444"; cvCtx.beginPath(); cvCtx.ellipse(sx, 358, 28, 12, 0, 0, Math.PI * 2); cvCtx.fill();
+      cvCtx.fillStyle = "#94a3b8"; cvCtx.fillRect(sx - 4, 358, 8, 34);
+    }
+    cvCtx.fillStyle = "#0f172a"; cvCtx.font = "900 24px Impact"; cvCtx.fillText("CLICK COUNTER TO SIZZLE WAFFLES (+5 CC)!", 415, 296);
   } else if (cvZone === "beach") {
-    cvCtx.fillStyle = "#38bdf8"; cvCtx.fillRect(0, 0, 1280, 220);
+    const bSky = cvCtx.createLinearGradient(0, 0, 0, 220); bSky.addColorStop(0, "#0ea5e9"); bSky.addColorStop(1, "#bae6fd");
+    cvCtx.fillStyle = bSky; cvCtx.fillRect(0, 0, 1280, 220);
     cvCtx.fillStyle = "#0284c7"; cvCtx.fillRect(0, 220, 1280, 150);
     cvCtx.fillStyle = "#fef08a"; cvCtx.fillRect(0, 370, 1280, 350);
-    cvCtx.fillStyle = "#78350f"; cvCtx.fillRect(580, 400, 620, 90);
-    cvCtx.fillStyle = "#fff"; cvCtx.font = "900 20px Impact"; cvCtx.fillText("🎣 CLICK PIER TO BEACHCOMB (+3 CC)", 640, 452);
+    // Striped Lighthouse
+    cvCtx.fillStyle = "#ef4444"; cvCtx.fillRect(150, 90, 90, 310);
+    cvCtx.fillStyle = "#fff"; cvCtx.fillRect(150, 150, 90, 60); cvCtx.fillRect(150, 270, 90, 60);
+    cvCtx.fillStyle = "#fde047"; cvCtx.beginPath(); cvCtx.arc(195, 80, 24, 0, Math.PI * 2); cvCtx.fill();
+    // Timber Pier
+    cvCtx.fillStyle = "#78350f"; cvCtx.fillRect(460, 400, 720, 95);
+    cvCtx.strokeStyle = "#451a03"; cvCtx.lineWidth = 3;
+    for (let px = 460; px < 1180; px += 40) cvCtx.strokeRect(px, 400, 40, 95);
+    cvCtx.fillStyle = "#fff"; cvCtx.font = "900 22px Impact"; cvCtx.fillText("🎣 CLICK PIER TO BEACHCOMB (+3 CC)!", 620, 455);
   } else if (cvZone === "nightclub") {
     cvCtx.fillStyle = "#030712"; cvCtx.fillRect(0, 0, 1280, 720);
+    // Rotating laser beams
+    cvCtx.save();
+    cvCtx.strokeStyle = "rgba(0,255,255,0.28)"; cvCtx.lineWidth = 18;
+    cvCtx.beginPath(); cvCtx.moveTo(640, 80); cvCtx.lineTo(640 + Math.sin(animTimer * 3) * 520, 720); cvCtx.stroke();
+    cvCtx.strokeStyle = "rgba(255,0,127,0.28)";
+    cvCtx.beginPath(); cvCtx.moveTo(640, 80); cvCtx.lineTo(640 - Math.sin(animTimer * 2.5) * 520, 720); cvCtx.stroke();
+    cvCtx.restore();
     for (let x = 140; x < 1140; x += 90) for (let y = 340; y < 690; y += 90) {
       cvCtx.fillStyle = `hsl(${(x + y + animTimer * 220) % 360},100%,55%)`; cvCtx.fillRect(x, y, 82, 82);
     }
-    cvCtx.fillStyle = "#00ffff"; cvCtx.font = "900 32px Impact"; cvCtx.fillText("🪩 LIVE CRAB RAVE FLOOR 🪩", 450, 180);
+    drawVectorFurniture(cvCtx, "disco_ball", 640, 140);
+    cvCtx.fillStyle = "#00ffff"; cvCtx.font = "900 30px Impact"; cvCtx.fillText("🪩 LIVE CRAB RAVE FLOOR 🪩", 460, 210);
   } else if (cvZone === "house") {
-    cvCtx.fillStyle = profile.house === "neon_penthouse" ? "#1e0536" : "#451a03"; cvCtx.fillRect(0, 0, 1280, 320);
-    cvCtx.fillStyle = profile.house === "sand_castle" ? "#eab308" : "#9a3412"; cvCtx.fillRect(0, 320, 1280, 400);
-    cvCtx.fillStyle = "#38bdf8"; cvCtx.fillRect(440, 70, 400, 180);
-    profile.homeItems.forEach(it => {
-      const cat = CATALOG.furniture.find(f => f.id === it.id);
-      if (cat) { cvCtx.font = "44px sans-serif"; cvCtx.fillText(cat.icon, it.x - 22, it.y); }
-    });
+    const wallCol = profile.house === "neon_penthouse" ? "#1e0536" : (profile.house === "tiki_villa" ? "#713f12" : "#7c2d12");
+    const floorCol = profile.house === "neon_penthouse" ? "#311b92" : (profile.house === "sand_castle" ? "#ca8a04" : "#b45309");
+    cvCtx.fillStyle = wallCol; cvCtx.fillRect(0, 0, 1280, 320);
+    cvCtx.fillStyle = floorCol; cvCtx.fillRect(0, 320, 1280, 400);
+    cvCtx.strokeStyle = "rgba(0,0,0,0.22)"; cvCtx.lineWidth = 2;
+    for (let fy = 350; fy < 720; fy += 42) { cvCtx.beginPath(); cvCtx.moveTo(0, fy); cvCtx.lineTo(1280, fy); cvCtx.stroke(); }
+    // Ocean View Panoramic Window
+    cvCtx.fillStyle = "#38bdf8"; cvCtx.fillRect(420, 60, 440, 190);
+    cvCtx.fillStyle = "#0284c7"; cvCtx.fillRect(420, 180, 440, 70);
+    cvCtx.strokeStyle = "#fff"; cvCtx.lineWidth = 8; cvCtx.strokeRect(420, 60, 440, 190);
+    profile.homeItems.forEach(it => drawVectorFurniture(cvCtx, it.id, it.x, it.y));
   }
 
   drawPet(cvCtx, profile.pet, waddler.x - 65, waddler.y + 18, animTimer);
   cvCtx.save(); cvCtx.translate(waddler.x, waddler.y); cvCtx.scale(0.85, 0.85);
-  drawVectorCrab(cvCtx, { colorway: profile.colorway, clawAcc: profile.clawAcc, team: 1 });
+  drawVectorCrab(cvCtx, { colorway: profile.colorway, clawAcc: profile.clawAcc, team: 1, angle: 0 });
   drawFlushHat(cvCtx, profile.hat, animTimer);
   cvCtx.font = "900 14px sans-serif"; cvCtx.fillStyle = "#fff"; cvCtx.strokeStyle = "#000"; cvCtx.lineWidth = 3; cvCtx.textAlign = "center";
   cvCtx.strokeText(profile.name, 0, -48); cvCtx.fillText(profile.name, 0, -48);
@@ -1893,10 +2306,14 @@ function renderCrabville(dt) {
   cvCtx.restore();
 }
 
+// ============================================================================
+// MASTER LOOP
+// ============================================================================
 let lastT = performance.now();
 function masterLoop(now) {
   const dt = Math.min((now - lastT) / 1000, 0.05);
   lastT = now; animTimer += dt; raveTimer += dt;
+  if (spikeToastCooldown > 0) spikeToastCooldown -= dt;
 
   if (!match.paused && !match.over && !document.getElementById("game-section").classList.contains("hidden")) {
     updatePlayer(players[match.myPlayerIndex], getLocalInput(), dt);
@@ -1911,18 +2328,30 @@ function masterLoop(now) {
 
     if (activeGameMode === "tsunami") {
       if (!match.isOnline || isHost) {
-        tsunamiX += 260 * dt;
-        const myP = players[match.myPlayerIndex];
-        if (myP.x >= 19950) {
+        tsunamiX += 275 * dt;
+        players.forEach((p, idx) => {
+          if (p.eliminated || p.finished) return;
+          if (p.x >= 19950) {
+            p.finished = true;
+            p.finishTime = (performance.now() - tsunamiStartMs) / 1000;
+            if (idx === match.myPlayerIndex) {
+              match.over = true;
+              if (!profile.bestEscape || p.finishTime < profile.bestEscape) profile.bestEscape = p.finishTime;
+              awardCoins(100, "Waffle House Escape!");
+              document.getElementById("creditsStatsText").innerText = `Escaped in ${p.finishTime.toFixed(1)}s!`;
+              document.getElementById("movieCreditsModal").classList.remove("hidden");
+            }
+          } else if (tsunamiX > p.x) {
+            // Only THIS crab wipes out—everyone else stays in real time!
+            p.eliminated = true;
+            if (idx === match.myPlayerIndex) showToast("🌊 YOU WIPED OUT! SPECTATING SURVIVORS...", 2.5);
+          }
+        });
+        const anyAlive = players.some(p => !p.eliminated && !p.finished);
+        if (!anyAlive && !match.over) {
           match.over = true;
-          const elapsed = (performance.now() - tsunamiStartMs) / 1000;
-          if (!profile.bestEscape || elapsed < profile.bestEscape) profile.bestEscape = elapsed;
-          awardCoins(75, "Waffle House Escape!");
-          document.getElementById("creditsStatsText").innerText = `Escaped in ${elapsed.toFixed(1)}s!`;
-          document.getElementById("movieCreditsModal").classList.remove("hidden");
-        } else if (tsunamiX > myP.x) {
-          match.over = true; showToast("🌊 CAUGHT BY THE TSUNAMI!", 2.5);
-          setTimeout(backToLobbyOrMenuFromMatch, 2500);
+          showToast("🌊 ALL CRABS WIPED OUT!", 2.4);
+          setTimeout(backToLobbyOrMenuFromMatch, 2400);
         }
         if (match.isOnline && isHost) broadcastGameState();
       }
