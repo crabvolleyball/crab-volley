@@ -1,34 +1,10 @@
-Here is the **complete, fully functional, self-contained `index.html`** rebuilt cleanly from your working Dec 17 core engine—fixing every single issue that caused buttons, solo play, Vice Mode, and PC-to-Phone multiplayer to fail—while keeping **all modes, CrabVille Village, Houses, Pets (including Pet Worm 🪱), Brodie's Shop, Leaderboard, Tsunami Waffle Escape, CrabChat, and Admin Console** working end-to-end.
-
----
-
-### What Was Fixed for PC + Phone + GitHub Pages
-1. **PC ↔ Phone Online Multiplayer Fixed:**
-   - Added explicit **STUN ICE servers** (`stun.l.google.com:19302`) so PeerJS connects reliably across home Wi-Fi and mobile cellular data.
-   - Fixed `match.isOnline` so team switches (max 2 per side), name/hat/skin/pet/Doby updates, match mode screen changes, Vice card shuffles/votes, and gameplay all sync **live** in the Pre-Lobby and in-game.
-   - Added **Shareable Join Link (`?room=CRAB-XXXX`)**—copy the link from PC and open it on your phone to auto-fill and join immediately.
-   - Separated **keyboard input (`keys`)** from **multi-touch input (`touchKeys`)** using Pointer Events so holding `RUN` + `HOP` at the same time works smoothly on iOS/Android without canceling each other.
-2. **Phone Layout & Viewport Fixed:**
-   - Replaced `80vh` canvas height with `flex: 1; min-height: 0;` so the court never pushes the touch buttons off the bottom of a phone screen.
-   - Added a **`🕹️ TOUCH` header toggle** (`AUTO` / `ON` / `OFF`) so you can force touch controls on/off on any device.
-3. **Every Mode Restored & Wired:**
-   - **Standard Beach (2v2)**, **Vice Mode (2v2)** with all **10 Vice Cards + Animated Reshuffle + Popular Vote**, **Tsunami Waffle Escape** (20s Audrey PoppaGee News Cutscene + 20,000ft East Collapsing Pier Run + Leaderboard + Credits), **CrabVille Village & Beach Houses** (5 zones, Pet Worm/Starfish/Crab/Doby followers, Diner Waffle Flipper mini-job, Brodie's RPG Dialogue Shop), and **CrabChat P2P Drawing Board**.
-   - **Zero missing external `.mp3`/`.wav` errors:** Synthesized Web Audio SFX + toggleable Arcade/Rave music built directly into the browser.
-
----
-
-### 1. Complete `index.html` (Ready for GitHub)
-
-Save this entire block as **`index.html`** in your GitHub repository:
-
-```html
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Crab Volleyball Arcade - Masterwork Edition</title>
+<title>Crab Volleyball Arcade</title>
 <style>
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -40,13 +16,13 @@ html, body {
 }
 body {
   background: radial-gradient(circle at 50% 30%, #0099cc 0%, #006699 100%);
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  height: 100dvh;
+  display: flex; flex-direction: column; align-items: center;
+  height: 100dvh; width: 100vw;
 }
 #app {
   width: 100%; height: 100%; max-width: 1600px;
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  padding: 4px;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 4px; overflow: hidden;
 }
 header {
   width: 100%; display: flex; justify-content: space-between; align-items: center;
@@ -69,31 +45,54 @@ header {
   box-shadow: 2px 2px 0 #000; font-family: sans-serif; text-shadow: none;
 }
 
+/* SCROLL-SAFE MAIN AREA (Centers when it fits, scrolls cleanly when smaller) */
 main {
-  width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; position: relative; overflow: hidden;
+  width: 100%; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; align-items: center;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 6px; position: relative;
+}
+main.playing-lock {
+  overflow: hidden; padding: 0;
 }
 
-/* ARCADE PANELS */
+/* CLASSIC BACK-TO-BASICS ARCADE PANEL */
 .panel {
-  width: min(940px, 96%); background: #fffbe8; border: 5px solid #142800;
-  border-radius: 18px; box-shadow: 8px 8px 0 #000;
-  padding: clamp(10px, 2.5vw, 22px); text-align: center; margin: auto;
-  position: relative; max-height: 92%; overflow-y: auto;
+  width: min(880px, 96%); background: #fffbe8; border: 5px solid #142800;
+  border-radius: 20px; box-shadow: 8px 8px 0 #000;
+  padding: clamp(14px, 3vw, 24px); text-align: center;
+  margin: auto; position: relative; flex-shrink: 0;
+}
+.panel::before {
+  content: ""; position: absolute; inset: 4px; border: 3px dashed #e0c878;
+  border-radius: 14px; pointer-events: none;
 }
 h1 {
-  margin: 0 0 4px; font-size: clamp(24px, 4.2vw, 44px); color: #e63900;
+  margin: 0 0 6px; font-size: clamp(26px, 4.5vw, 44px); color: #e63900;
   text-shadow: 3px 3px 0 #ffd54f, 4px 4px 0 #000; letter-spacing: 1px;
 }
 .sub {
   font-size: 13px; color: #2e530b; font-family: sans-serif; font-weight: 900;
-  margin-bottom: 12px; letter-spacing: 0.4px;
+  margin-bottom: 14px; letter-spacing: 0.4px;
 }
 
-.btn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; max-width: 680px; margin: auto; }
+/* SYMMETRICAL 2-COLUMN BUTTON GRID */
+.btn-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  max-width: 600px; margin: 0 auto;
+}
+.mini-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  max-width: 600px; margin: 12px auto 0;
+}
+@media (max-width: 560px) {
+  .btn-grid { grid-template-columns: 1fr; }
+  .mini-grid { grid-template-columns: 1fr 1fr; }
+}
+
 button {
-  background: #ffcc00; color: #000; border: 3px solid #000;
-  border-radius: 12px; padding: 9px 14px; font-size: 15px; font-family: "Impact", sans-serif;
+  background: #ffcc00; color: #000; border: 3.5px solid #000;
+  border-radius: 12px; padding: 10px 14px; font-size: 15px; font-family: "Impact", sans-serif;
   letter-spacing: 0.8px; box-shadow: 3px 3px 0 #000; cursor: pointer;
   transition: transform 0.05s ease; touch-action: manipulation;
 }
@@ -102,14 +101,13 @@ button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
 button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .primary { background: #ff3b00; color: #fff; text-shadow: 2px 2px 0 #000; }
 .vice-btn { background: #ff007f; color: #00ffff; text-shadow: 2px 2px 0 #7b00ff; }
-.bag-btn { background: #26a69a; color: #fff; text-shadow: 2px 2px 0 #004d40; }
-.crabchat-btn { background: #0284c7; color: #fff; text-shadow: 2px 2px 0 #000; }
 .tsunami-btn { background: #f59e0b; color: #000; }
-.big { min-height: 50px; font-size: 16px; }
+.big { min-height: 54px; font-size: 17px; }
+.mini-btn { font-size: 13px; padding: 8px 6px; }
 
 /* LOBBY & CUSTOMIZATION */
 .lobby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; text-align: left; }
-@media (max-width: 620px) { .lobby-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .lobby-grid { grid-template-columns: 1fr; } }
 .team-box { background: #fff; border: 3px solid #000; border-radius: 12px; padding: 8px; }
 .team-title-1 { color: #0288d1; font-size: 16px; margin-bottom: 6px; }
 .team-title-2 { color: #d50000; font-size: 16px; margin-bottom: 6px; }
@@ -122,18 +120,18 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 .customizer-box {
   background: #fff; border: 3px solid #000; border-radius: 12px; padding: 10px;
-  margin-top: 8px; display: flex; flex-direction: column; gap: 8px; font-family: sans-serif; font-size: 12px;
+  margin-top: 10px; display: flex; flex-direction: column; gap: 8px; font-family: sans-serif; font-size: 12px;
 }
 .custom-row { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
 .custom-input {
   padding: 6px 10px; font-size: 13px; font-weight: bold; border: 2.5px solid #000;
   border-radius: 8px; font-family: monospace; text-transform: uppercase; background: #fff;
 }
-.secret-input { background: #fff9c4; border-color: #f57f17; width: 155px; }
+.secret-input { background: #fff9c4; border-color: #f57f17; width: 150px; }
 
 /* VICE CARDS */
 .vice-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
-@media (max-width: 620px) { .vice-cards-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .vice-cards-grid { grid-template-columns: 1fr; } }
 .card-item {
   background: #2b084b; border: 4px solid #ff007f; border-radius: 14px;
   color: #fff; padding: 12px 8px; cursor: pointer;
@@ -156,31 +154,27 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .card-desc { font-size: 11px; font-family: sans-serif; font-weight: bold; color: #e0e7ff; }
 .vote-count { font-size: 12px; color: #00ffff; font-family: monospace; font-weight: 900; margin-top: 6px; }
 
-/* SHOP GRID */
-.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 8px; }
+/* SHOP & LEADERBOARD */
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 8px; }
 .shop-card {
   background: #f8fafc; border: 2.5px solid #000; border-radius: 10px; padding: 8px;
   font-family: sans-serif; font-size: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
 }
-
-/* LEADERBOARD TABLE */
 .leader-table { width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 13px; background: #fff; }
 .leader-table th, .leader-table td { border: 2px solid #000; padding: 6px; text-align: center; }
 .leader-table th { background: #ffe600; }
 
-/* IN-GAME VIEW */
+/* IN-GAME FULL-STRETCH FIT VIEW */
 #game-section {
-  width: 100%; height: 100%; display: flex; flex-direction: column;
-  align-items: center; justify-content: space-between; position: relative; min-height: 0;
+  width: 100%; height: 100%; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
 }
 .canvas-holder {
   position: relative; width: 100%; flex: 1; min-height: 0;
-  display: flex; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: center; padding: 4px;
 }
 canvas#beachCourt {
-  max-width: 100%; max-height: 100%; width: auto; height: auto;
-  aspect-ratio: 1600 / 850; object-fit: contain;
-  border: 4px solid #0a1c02; border-radius: 12px;
+  display: block; border: 4px solid #0a1c02; border-radius: 12px;
   background: #00aced; box-shadow: 0 8px 24px rgba(0,0,0,0.6); touch-action: none;
 }
 .toast {
@@ -197,7 +191,7 @@ canvas#beachCourt {
 }
 .touch-cluster { display: flex; gap: 6px; align-items: center; }
 .touchpad-bar button {
-  width: clamp(54px, 14vw, 76px); height: clamp(46px, 10vh, 56px); padding: 0;
+  width: clamp(54px, 14vw, 76px); height: clamp(44px, 9vh, 54px); padding: 0;
   font-size: 11px; font-family: "Impact", sans-serif;
   border: 3px solid #000; border-radius: 10px; background: #ffe082;
   display: flex; flex-direction: column; align-items: center; justify-content: center; touch-action: none;
@@ -212,9 +206,9 @@ canvas#beachCourt {
   font-family: sans-serif; font-weight: bold; text-shadow: 1px 1px 0 #000; flex-shrink: 0;
 }
 
-/* CRABVILLE 2D VILLAGE & RPG DIALOGUE */
+/* CRABVILLE VILLAGE & HOUSES */
 #crabvilleModal {
-  padding: 6px; max-width: 1260px; width: 98%; background: #0284c7; border-color: #0369a1;
+  padding: 8px; width: min(1160px, 97%); background: #0284c7; border-color: #0369a1;
 }
 .cv-topbar {
   background: #0369a1; color: #fff; padding: 6px 10px; border-radius: 8px;
@@ -222,17 +216,17 @@ canvas#beachCourt {
 }
 .cv-viewport { position: relative; width: 100%; border: 3px solid #000; border-radius: 10px; overflow: hidden; }
 #crabvilleCanvas {
-  width: 100%; aspect-ratio: 16 / 9; max-height: 58vh; background: #0ea5e9;
+  width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 55vh; background: #0ea5e9;
   display: block; cursor: pointer; touch-action: none;
 }
 #rpgDialogueBox {
   position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
   width: min(820px, 95%); background: rgba(15, 23, 42, 0.95); border: 3px solid #38bdf8;
-  border-radius: 12px; padding: 10px 12px; color: #fff; display: flex; gap: 12px; align-items: center; z-index: 40;
+  border-radius: 12px; padding: 10px; color: #fff; display: flex; gap: 10px; align-items: center; z-index: 40;
 }
 .rpg-avatar {
-  width: 64px; height: 64px; border-radius: 10px; border: 2px solid #ffe600;
-  background: #0284c7; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 32px;
+  width: 58px; height: 58px; border-radius: 10px; border: 2px solid #ffe600;
+  background: #0284c7; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 30px;
 }
 .rpg-content { flex: 1; text-align: left; }
 .rpg-speaker { color: #ffe600; font-size: 14px; margin-bottom: 2px; }
@@ -255,7 +249,7 @@ canvas#beachCourt {
 #crabchatModal { background: #f0f4f8; border-color: #334e68; max-width: 820px; }
 .chat-screen-top {
   background: #f8fafc; border: 3px solid #486581; border-radius: 10px;
-  height: 190px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px;
+  height: 170px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px;
   font-family: sans-serif; font-size: 12px; text-align: left;
 }
 .chat-post-item {
@@ -264,7 +258,7 @@ canvas#beachCourt {
 }
 #crabchatCanvas {
   background: #fff; border: 2px solid #334e68; border-radius: 6px; cursor: crosshair;
-  touch-action: none; width: 100%; height: 105px;
+  touch-action: none; width: 100%; height: 96px;
 }
 
 /* CUTSCENE & CREDITS */
@@ -299,25 +293,25 @@ canvas#beachCourt {
     </div>
   </header>
 
-  <main>
-    <!-- MAIN MENU -->
+  <main id="mainContainer">
+    <!-- CLEAN BACK-TO-BASICS MAIN MENU -->
     <section id="menuPanel" class="panel">
       <h1>CRAB VOLLEYBALL</h1>
-      <p class="sub">First to 5 Points · Best of 3 Sets · Weighted Landings · PC, Phone & Cross-Play</p>
+      <p class="sub">First to 5 Points · Best of 3 Sets · Center Tip-Off · Weighted Landings</p>
 
       <div class="btn-grid">
-        <button class="big primary" id="playSoloBtn" onclick="showSubmodeSelect('solo')">🏐 PLAY SOLO / BOTS</button>
-        <button class="big" id="onlineLobbyBtn" onclick="openOnlineLobby()">🌐 4-PLAYER ONLINE (PC + PHONE)</button>
-        <button class="big crabchat-btn" id="openVillageBtn" onclick="openCrabville()">🌴 CRABVILLE VILLAGE & HOUSES</button>
-        <button class="big bag-btn" id="openShopBtn" onclick="openBagShop()">🎒 SHOP, PETS & SKINS</button>
+        <button class="big primary" onclick="showSubmodeSelect('solo')">PLAY SOLO / BOTS</button>
+        <button class="big" onclick="openOnlineLobby()">4-PLAYER ONLINE MATCH</button>
       </div>
 
-      <div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-        <button id="openChatBtn" onclick="openCrabChatModal()" style="font-size:13px;padding:7px 14px;background:#00bcd4;color:#fff;">💬 CRABCHAT BOARD</button>
-        <button id="openLeaderBtn" onclick="openLeaderboard()" style="font-size:13px;padding:7px 14px;background:#ff007f;color:#00ffff;">🏆 LEADERBOARDS</button>
+      <div class="mini-grid">
+        <button class="mini-btn" style="background:#0284c7;color:#fff;" onclick="openCrabville()">🌴 CRABVILLE</button>
+        <button class="mini-btn" style="background:#26a69a;color:#fff;" onclick="openBagShop()">🎒 SHOP & PETS</button>
+        <button class="mini-btn" style="background:#00bcd4;color:#fff;" onclick="openCrabChatModal()">💬 CRABCHAT</button>
+        <button class="mini-btn" style="background:#ff007f;color:#00ffff;" onclick="openLeaderboard()">🏆 RANKS</button>
       </div>
 
-      <div id="onlineBox" class="customizer-box hidden" style="margin-top:12px;">
+      <div id="onlineBox" class="customizer-box hidden">
         <h3 style="margin:0;font-size:17px;">Multiplayer Connection (PC ↔ Phone)</h3>
         <div class="custom-row">
           <b>NAME:</b>
@@ -387,7 +381,9 @@ canvas#beachCourt {
       <div class="btn-grid">
         <button class="big primary" id="standardModeBtn" onclick="selectGameSubmode('standard')">☀️ STANDARD BEACH</button>
         <button class="big vice-btn" id="viceModeBtn" onclick="selectGameSubmode('vice')">🌴 VICE MODE</button>
-        <button class="big tsunami-btn" id="tsunamiModeBtn" onclick="selectGameSubmode('tsunami')">🥞 TSUNAMI ESCAPE</button>
+      </div>
+      <div style="max-width:600px;margin:10px auto 0;">
+        <button class="big tsunami-btn" id="tsunamiModeBtn" style="width:100%;" onclick="selectGameSubmode('tsunami')">🥞 TSUNAMI ESCAPE (WAFFLE HOUSE RUN)</button>
       </div>
       <div style="margin-top:14px;">
         <button onclick="backToLobbyOrMenu()" style="padding:6px 14px;font-size:13px;">BACK</button>
@@ -408,17 +404,13 @@ canvas#beachCourt {
     <!-- BEACH BAG & COSMETIC / PET SHOP -->
     <section id="lockerModal" class="panel hidden">
       <h1>🎒 BEACH BAG, PETS & SHOP</h1>
-      <p class="sub">Coins: <b id="shopCoinsText">75</b> CC · Wins: <b id="careerWins">0</b> · Best Waffle Escape: <b id="careerBestEscape">--</b></p>
+      <p class="sub">Coins: <b id="shopCoinsText">75</b> CC · Wins: <b id="careerWins">0</b> · Best Escape: <b id="careerBestEscape">--</b></p>
       <div class="customizer-box">
         <div class="custom-row">
-          <b>SKIN:</b>
-          <select id="colorwaySelect" class="custom-input" onchange="onShopDropdownChange()"></select>
-          <b>CLAWS:</b>
-          <select id="clawAccessorySelect" class="custom-input" onchange="onShopDropdownChange()"></select>
-          <b>PET:</b>
-          <select id="shopPetSelect" class="custom-input" onchange="onShopDropdownChange()"></select>
-          <b>HAT:</b>
-          <select id="shopHatSelect" class="custom-input" onchange="onShopDropdownChange()"></select>
+          <b>SKIN:</b> <select id="colorwaySelect" class="custom-input" onchange="onShopDropdownChange()"></select>
+          <b>CLAWS:</b> <select id="clawAccessorySelect" class="custom-input" onchange="onShopDropdownChange()"></select>
+          <b>PET:</b> <select id="shopPetSelect" class="custom-input" onchange="onShopDropdownChange()"></select>
+          <b>HAT:</b> <select id="shopHatSelect" class="custom-input" onchange="onShopDropdownChange()"></select>
         </div>
       </div>
       <div id="shopGrid" class="shop-grid"></div>
@@ -432,7 +424,7 @@ canvas#beachCourt {
       <h1>🏆 CRAB LEADERBOARDS 🏆</h1>
       <p class="sub">Top Beach Competitors & Fastest Tsunami Waffle Escapes</p>
       <table class="leader-table">
-        <thead><tr><th>RANK</th><th>PLAYER</th><th>BEST WAFFLE ESCAPE</th><th>SETS WON</th><th>COINS</th></tr></thead>
+        <thead><tr><th>RANK</th><th>PLAYER</th><th>BEST ESCAPE</th><th>SETS WON</th><th>COINS</th></tr></thead>
         <tbody id="leaderboardBody"></tbody>
       </table>
       <div style="margin-top:12px;">
@@ -445,7 +437,7 @@ canvas#beachCourt {
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
         <h2 style="margin:0;font-size:20px;color:#0284c7;">💬 CRABCHAT DRAWING BOARD</h2>
         <div style="display:flex;gap:6px;">
-          <button onclick="hostCrabChat()" style="padding:4px 8px;font-size:11px;background:#10b981;color:#fff;">HOST ROOM</button>
+          <button onclick="hostCrabChat()" style="padding:4px 8px;font-size:11px;background:#10b981;color:#fff;">HOST</button>
           <input id="chatJoinInput" placeholder="CHAT-XXXX" style="width:95px;font-size:11px;padding:3px;text-transform:uppercase;">
           <button onclick="joinCrabChat()" style="padding:4px 8px;font-size:11px;">JOIN</button>
         </div>
@@ -468,7 +460,7 @@ canvas#beachCourt {
             <button class="primary" onclick="sendCrabChatPost()" style="padding:3px 10px;font-size:11px;">SEND</button>
           </div>
         </div>
-        <canvas id="crabchatCanvas" width="760" height="105"></canvas>
+        <canvas id="crabchatCanvas" width="760" height="96"></canvas>
       </div>
       <div style="margin-top:8px;">
         <button onclick="closeAllPanelsToMenu()" style="padding:5px 14px;font-size:12px;">EXIT CHAT</button>
@@ -478,13 +470,13 @@ canvas#beachCourt {
     <!-- CRABVILLE 2D VILLAGE & BEACH HOUSES -->
     <section id="crabvilleModal" class="panel hidden">
       <div class="cv-topbar">
-        <span style="font-size:16px;color:#ffe600;" id="cvTitle">🌴 CRABVILLE: TOWN PLAZA</span>
+        <span style="font-size:15px;color:#ffe600;" id="cvTitle">🌴 CRABVILLE: TOWN PLAZA</span>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <button onclick="travelZone('plaza')" style="font-size:11px;padding:3px 7px;">🌴 PLAZA</button>
           <button onclick="travelZone('diner')" style="font-size:11px;padding:3px 7px;">🥞 DINER</button>
           <button onclick="travelZone('beach')" style="font-size:11px;padding:3px 7px;">🏖️ PIER</button>
           <button onclick="travelZone('nightclub')" style="font-size:11px;padding:3px 7px;background:#ff007f;color:#00ffff;">🪩 RAVE</button>
-          <button onclick="travelZone('house')" style="font-size:11px;padding:3px 7px;background:#ffe600;">🏠 MY HOUSE</button>
+          <button onclick="travelZone('house')" style="font-size:11px;padding:3px 7px;background:#ffe600;">🏠 HOUSE</button>
           <button onclick="closeCrabville()" style="font-size:11px;padding:3px 7px;background:#ef4444;color:#fff;">EXIT</button>
         </div>
       </div>
@@ -509,25 +501,24 @@ canvas#beachCourt {
           <button onclick="triggerEmote('😂')" style="padding:3px 6px;font-size:12px;">😂</button>
         </div>
         <div style="display:flex;gap:4px;">
-          <input id="cvChatInput" placeholder="Say in village..." style="padding:3px 6px;font-size:11px;border-radius:4px;border:1px solid #000;width:140px;">
+          <input id="cvChatInput" placeholder="Say in village..." style="padding:3px 6px;font-size:11px;border-radius:4px;border:1px solid #000;width:130px;">
           <button class="primary" onclick="sendVillageChat()" style="padding:3px 8px;font-size:11px;">SAY</button>
         </div>
-        <button onclick="openAdminPrompt()" style="background:transparent;border:none;color:rgba(255,255,255,0.55);font-size:10px;box-shadow:none;padding:2px;">[Admin]</button>
+        <button onclick="openAdminPrompt()" style="background:transparent;border:none;color:rgba(255,255,255,0.6);font-size:10px;box-shadow:none;padding:2px;">[Admin]</button>
       </div>
 
       <div id="furnitureBar" class="furniture-tray hidden">
-        <span style="font-size:11px;font-family:sans-serif;white-space:nowrap;"><b>PLACE IN HOUSE:</b></span>
+        <span style="font-size:11px;font-family:sans-serif;white-space:nowrap;"><b>PLACE:</b></span>
         <div id="furnitureTrayBtns" style="display:flex;gap:5px;"></div>
       </div>
     </section>
 
-    <!-- IN-GAME VOLLEYBALL / TSUNAMI VIEW -->
+    <!-- IN-GAME FULL-STRETCH VIEW -->
     <section id="game-section" class="hidden">
-      <div class="canvas-holder">
+      <div class="canvas-holder" id="canvasHolder">
         <canvas id="beachCourt" width="1600" height="850"></canvas>
         <div id="toast" class="toast hidden"></div>
 
-        <!-- 20-SECOND AUDREY CUTSCENE -->
         <div id="newsCutsceneModal" class="hidden">
           <div class="news-topbar">
             <span>🚨 ACTION NEWS 6: METEOROLOGIST AUDREY POPPAGEE 🚨</span>
@@ -541,7 +532,6 @@ canvas#beachCourt {
           <div class="timer-bar"><div id="newsTimerFill" class="timer-fill"></div></div>
         </div>
 
-        <!-- MOVIE CREDITS -->
         <div id="movieCreditsModal" class="hidden">
           <h2 style="font-size:32px;margin:0 0 8px;">🥞 WAFFLE HOUSE SAFE SHELTER! 🥞</h2>
           <p id="creditsStatsText" style="font-family:sans-serif;color:#fff;font-size:15px;"></p>
@@ -575,13 +565,23 @@ canvas#beachCourt {
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
-/* ============================================================================
-   CRAB VOLLEYBALL ARCADE - COMPLETE VERIFIED MASTERWORK ENGINE
-   ============================================================================ */
 const canvas = document.getElementById("beachCourt");
 const ctx = canvas.getContext("2d");
 const CW = 1600, CH = 850, FLOOR_Y = 745;
 const NET = { x: CW / 2 - 4, y: 550, w: 8, h: FLOOR_Y - 550 };
+
+function fitCourtCanvas() {
+  const holder = document.getElementById("canvasHolder");
+  if (!holder || document.getElementById("game-section").classList.contains("hidden")) return;
+  const availW = Math.max(100, holder.clientWidth - 8);
+  const availH = Math.max(100, holder.clientHeight - 8);
+  const ratio = CW / CH;
+  let w = availW, h = w / ratio;
+  if (h > availH) { h = availH; w = h * ratio; }
+  canvas.style.width = Math.floor(w) + "px";
+  canvas.style.height = Math.floor(h) + "px";
+}
+window.addEventListener("resize", () => { applyTouchVisibility(); fitCourtCanvas(); });
 
 const BANNED_WORDS = ["fuck","shit","bitch","asshole","cunt","nigger","nigga","dick","pussy","faggot","cock","bastard","slut","whore"];
 function sanitizePlayerName(raw, fallback = "CRAB") {
@@ -592,7 +592,6 @@ function sanitizePlayerName(raw, fallback = "CRAB") {
   return clean || fallback;
 }
 
-// PERSISTENT PROFILE & COSMETICS
 const DEFAULT_PROFILE = {
   name: "CRAB-1", crabCoins: 75, wins: 0, bestEscape: null,
   hat: "pineapple", colorway: "classic", clawAcc: "none", pet: "none",
@@ -625,7 +624,6 @@ function updateCoinUI() {
   if (sc) sc.innerText = profile.crabCoins;
 }
 
-// CATALOGS
 const CATALOG = {
   hats: [
     { id: "pineapple", name: "Pineapple", price: 0 },
@@ -671,7 +669,6 @@ const CATALOG = {
   ]
 };
 
-// DOBY SPRITE
 const dobyImg = new Image();
 dobyImg.src = "./doby.png";
 const dobyFallbackSVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
@@ -687,7 +684,6 @@ const dobyFallbackSVG = `data:image/svg+xml;utf8,${encodeURIComponent(`
 </svg>`)}`;
 dobyImg.onerror = () => { if (dobyImg.src !== dobyFallbackSVG) dobyImg.src = dobyFallbackSVG; };
 
-// 10 VICE CARDS
 const ALL_VICE_CARDS = [
   { id: 1, icon: "🦀", title: "MEGA CLAWS", desc: "Claws grow huge for massive spike reach.", effect: "big_claws" },
   { id: 2, icon: "🌙", title: "MOON GRAVITY", desc: "Playable low gravity on ball and crabs.", effect: "low_grav" },
@@ -701,7 +697,6 @@ const ALL_VICE_CARDS = [
   { id: 10, icon: "🎯", title: "PINBALL CHAOS", desc: "Ball rebounds with energetic, pinball speed.", effect: "pinball_wobble" }
 ];
 
-// AUDIO SYNTHESIZER (Zero external file dependencies!)
 class ArcadeAudio {
   constructor() { this.ctx = null; this.muted = false; this.raveInterval = null; }
   init() {
@@ -744,9 +739,7 @@ class ArcadeAudio {
       step++;
     }, 170);
   }
-  stopMusic() {
-    if (this.raveInterval) { clearInterval(this.raveInterval); this.raveInterval = null; }
-  }
+  stopMusic() { if (this.raveInterval) { clearInterval(this.raveInterval); this.raveInterval = null; } }
 }
 const sfx = new ArcadeAudio();
 function toggleAudioMute() {
@@ -754,23 +747,19 @@ function toggleAudioMute() {
   document.getElementById("bgmToggleBtn").innerText = sfx.muted ? "🔇 MUTED" : "🔊 SOUND";
 }
 
-// CROSS-PLATFORM INPUTS (Keyboard + Multi-Touch)
-const keys = {};
-const touchKeys = {};
-let touchModePref = "auto"; // "auto", "on", "off"
-
+const keys = {}, touchKeys = {};
+let touchModePref = "auto";
 function applyTouchVisibility() {
   const mc = document.getElementById("mobileControls");
   const isTouchDev = ("ontouchstart" in window || navigator.maxTouchPoints > 0 || window.innerWidth <= 900);
-  const show = (touchModePref === "on") || (touchModePref === "auto" && isTouchDev);
-  mc.style.display = show ? "flex" : "none";
+  mc.style.display = ((touchModePref === "on") || (touchModePref === "auto" && isTouchDev)) ? "flex" : "none";
   document.getElementById("ctrlToggleBtn").innerText = "🕹️ TOUCH: " + touchModePref.toUpperCase();
+  fitCourtCanvas();
 }
 function toggleTouchMode() {
   touchModePref = (touchModePref === "auto") ? "on" : (touchModePref === "on" ? "off" : "auto");
   applyTouchVisibility();
 }
-window.addEventListener("resize", applyTouchVisibility);
 
 window.addEventListener("keydown", (e) => {
   sfx.init();
@@ -806,7 +795,6 @@ function getLocalInput() {
   };
 }
 
-// MATCH STATE & CRAB ENTITIES
 let activeGameMode = "standard", chosenViceCard = null, currentDrawnCards = [];
 let pendingModeContext = "solo", cardVotes = [0, 0, 0], myCardVoteIndex = 0;
 let freezeCooldown = 8.0, isFrozen = false, freezeWarningTimer = 0, animTimer = 0, raveTimer = 0;
@@ -839,7 +827,6 @@ function generateClouds() {
 }
 generateClouds();
 
-// DYNAMIC CRAB SVG RENDERING (Supports Colorways & Mega Claws)
 function getColorHex(cw, team) {
   if (cw === "rainbow") return { body: `hsl(${(animTimer * 140) % 360},95%,55%)`, out: "#111", belly: "#fff" };
   if (cw === "vice_cyan") return { body: "#00ffff", out: "#005577", belly: "#b3ffff" };
@@ -856,7 +843,6 @@ function drawVectorCrab(c, p) {
   const cols = getColorHex(p.colorway, p.team);
   const cScale = (chosenViceCard && chosenViceCard.effect === "big_claws") ? 1.28 : 1.0;
 
-  // Eyestalks
   c.strokeStyle = cols.out; c.lineWidth = 4;
   c.beginPath(); c.moveTo(-28, -4); c.lineTo(-32, -22); c.moveTo(28, -4); c.lineTo(32, -22); c.stroke();
   c.fillStyle = "#111";
@@ -864,14 +850,12 @@ function drawVectorCrab(c, p) {
   c.fillStyle = "#fff";
   c.beginPath(); c.arc(-30, -26, 2.5, 0, Math.PI * 2); c.arc(34, -26, 2.5, 0, Math.PI * 2); c.fill();
 
-  // Legs
   c.strokeStyle = cols.out; c.lineWidth = 5; c.lineCap = "round";
   c.beginPath();
   c.moveTo(-42, 10); c.lineTo(-60, 26); c.moveTo(-32, 14); c.lineTo(-44, 28);
   c.moveTo(42, 10); c.lineTo(60, 26); c.moveTo(32, 14); c.lineTo(44, 28);
   c.stroke();
 
-  // Claws (+ Claw Accessories)
   [-1, 1].forEach(side => {
     c.save();
     c.translate(side * 46, -2);
@@ -882,7 +866,6 @@ function drawVectorCrab(c, p) {
     c.restore();
   });
 
-  // Shell
   c.fillStyle = cols.body; c.strokeStyle = cols.out; c.lineWidth = 4;
   c.beginPath(); c.ellipse(0, 4, 52, 19, 0, 0, Math.PI * 2); c.fill(); c.stroke();
   c.fillStyle = cols.belly; c.globalAlpha = 0.65;
@@ -920,10 +903,8 @@ function drawPet(c, petId, x, y, t) {
   c.save();
   if (petId === "worm") {
     for (let s = 4; s >= 0; s--) {
-      const wx = x - s * 10;
-      const wy = y - 6 - Math.abs(Math.sin(t * 7 + s * 0.9)) * 7;
-      c.fillStyle = s === 0 ? "#ec4899" : "#f9a8d4";
-      c.strokeStyle = "#831843"; c.lineWidth = 2;
+      const wx = x - s * 10, wy = y - 6 - Math.abs(Math.sin(t * 7 + s * 0.9)) * 7;
+      c.fillStyle = s === 0 ? "#ec4899" : "#f9a8d4"; c.strokeStyle = "#831843"; c.lineWidth = 2;
       c.beginPath(); c.arc(wx, wy, 7 - s * 0.7, 0, Math.PI * 2); c.fill(); c.stroke();
     }
     c.fillStyle = "#000"; c.beginPath(); c.arc(x + 2, y - 8 - Math.abs(Math.sin(t * 7)) * 7, 2, 0, Math.PI * 2); c.fill();
@@ -947,12 +928,9 @@ function showToast(text, dur = 1.2) {
   const t = document.getElementById("toast");
   if (!t) return;
   if (!text) { t.classList.add("hidden"); return; }
-  t.innerText = text;
-  t.classList.remove("hidden");
-  match.toastTimer = dur;
+  t.innerText = text; t.classList.remove("hidden"); match.toastTimer = dur;
 }
 
-// PHYSICS ENGINE
 function updatePlayer(p, input, dt) {
   let speedMult = 1.0;
   if (chosenViceCard && chosenViceCard.effect === "turbo_speed") speedMult = 1.35;
@@ -978,7 +956,7 @@ function updatePlayer(p, input, dt) {
     p.angVel *= 0.56;
     if (p.isGrounded && Math.abs(p.angle) < 0.6) p.angle += (-p.angle) * 10 * dt;
   }
-  p.angle = Math.atan2(Math.sin(p.angle + p.angVel * dt), mathCosSafe(p.angle + p.angVel * dt));
+  p.angle = Math.atan2(Math.sin(p.angle + p.angVel * dt), Math.cos(p.angle + p.angVel * dt));
 
   const jImp = (chosenViceCard && chosenViceCard.effect === "spring_jump") ? -780 : -580;
   const sBurn = (chosenViceCard && chosenViceCard.effect === "spring_jump") ? 2500 : 1950;
@@ -995,15 +973,12 @@ function updatePlayer(p, input, dt) {
   }
 
   const grav = (chosenViceCard && chosenViceCard.effect === "low_grav") ? 1050 : 1500;
-  p.vy += grav * dt;
-  p.y += p.vy * dt;
+  p.vy += grav * dt; p.y += p.vy * dt;
 
   const dynH = p.halfW * Math.abs(Math.sin(p.angle)) + p.halfH * Math.abs(Math.cos(p.angle));
   if (activeGameMode === "tsunami") {
     let overSolid = false;
-    for (const pl of PIER_PLATS) {
-      if (p.x >= pl.x && p.x <= pl.x + pl.w) { overSolid = true; break; }
-    }
+    for (const pl of PIER_PLATS) { if (p.x >= pl.x && p.x <= pl.x + pl.w) { overSolid = true; break; } }
     if (overSolid && p.y + dynH >= FLOOR_Y && p.y + dynH <= FLOOR_Y + 45 && p.vy >= 0) {
       p.y = FLOOR_Y - dynH; p.vy = 0; p.isGrounded = true; p.canJump = true;
     } else if (p.y > CH + 60) {
@@ -1013,7 +988,6 @@ function updatePlayer(p, input, dt) {
     p.y = FLOOR_Y - dynH; p.vy = 0; p.isGrounded = true; p.canJump = true;
   }
 }
-function mathCosSafe(a) { return Math.cos(a); }
 
 function resolveCrabCollisions() {
   if (activeGameMode === "tsunami") return;
@@ -1164,7 +1138,6 @@ function resetTipOff() {
   isFrozen = false; freezeCooldown = 8.0;
 }
 
-// TSUNAMI ESCAPE SETUP & RENDER
 function startTsunamiMode() {
   PIER_PLATS.length = 0;
   PIER_PLATS.push({ x: 0, w: 950 });
@@ -1185,20 +1158,17 @@ function startTsunamiMode() {
   fill.style.width = "100%";
   if (tsunamiTimerId) clearInterval(tsunamiTimerId);
   tsunamiTimerId = setInterval(() => {
-    rem -= 0.1;
-    fill.style.width = Math.max(0, (rem / 12) * 100) + "%";
+    rem -= 0.1; fill.style.width = Math.max(0, (rem / 12) * 100) + "%";
     if (rem <= 0) skipNewsCutscene();
   }, 100);
 }
 function skipNewsCutscene() {
   if (tsunamiTimerId) { clearInterval(tsunamiTimerId); tsunamiTimerId = null; }
   document.getElementById("newsCutsceneModal").classList.add("hidden");
-  match.paused = false;
-  tsunamiStartMs = performance.now();
+  match.paused = false; tsunamiStartMs = performance.now();
   showToast("RUN EAST! 20,000 FT TO WAFFLE HOUSE! 🥞", 2.4);
 }
 
-// ARENA RENDERING
 function renderMatchCanvas() {
   if (activeGameMode === "tsunami") {
     const myP = players[match.myPlayerIndex];
@@ -1206,18 +1176,14 @@ function renderMatchCanvas() {
     ctx.fillStyle = "#1e293b"; ctx.fillRect(0, 0, CW, CH);
     ctx.fillStyle = "#0369a1"; ctx.fillRect(0, FLOOR_Y, CW, CH - FLOOR_Y);
 
-    ctx.save();
-    ctx.translate(-tsunamiCameraX, 0);
-    // Piers
+    ctx.save(); ctx.translate(-tsunamiCameraX, 0);
     PIER_PLATS.forEach(pl => {
       ctx.fillStyle = "#78350f"; ctx.fillRect(pl.x, FLOOR_Y, pl.w, 26);
       ctx.fillStyle = "#451a03"; ctx.fillRect(pl.x + 20, FLOOR_Y + 26, 18, 90); ctx.fillRect(pl.x + pl.w - 38, FLOOR_Y + 26, 18, 90);
     });
-    // Waffle House Goal
     ctx.fillStyle = "#ffd54f"; ctx.fillRect(19900, FLOOR_Y - 240, 420, 240);
     ctx.fillStyle = "#000"; ctx.font = "900 32px Impact"; ctx.fillText("🥞 24/7 WAFFLE HOUSE 🥞", 19935, FLOOR_Y - 120);
 
-    // Players
     players.forEach(p => {
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
       if (p.spriteType === "doby") ctx.drawImage(dobyImg, -73, -29, 146, 58);
@@ -1228,7 +1194,6 @@ function renderMatchCanvas() {
       ctx.restore();
     });
 
-    // Tsunami Wave
     ctx.fillStyle = "rgba(0,180,255,0.85)";
     ctx.beginPath(); ctx.moveTo(tsunamiX - 300, CH); ctx.lineTo(tsunamiX - 300, 140);
     ctx.quadraticCurveTo(tsunamiX + 90, 180, tsunamiX, CH); ctx.closePath(); ctx.fill();
@@ -1258,15 +1223,12 @@ function renderMatchCanvas() {
     ctx.arc(c.x - 28, c.y + 8, c.r * 0.7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   });
 
-  // Sun
   ctx.fillStyle = isVice ? "#ff007f" : "#ffd600";
   ctx.beginPath(); ctx.arc(420, 100, 38, 0, Math.PI * 2); ctx.fill();
 
-  // Ocean & Sand
   ctx.fillStyle = isVice ? "#2a0845" : "#0072b2"; ctx.fillRect(0, FLOOR_Y - 180, CW, 180);
   if (isVice) {
-    const hy = FLOOR_Y - 210;
-    ctx.fillStyle = "#1e1035"; ctx.fillRect(0, hy, CW, 24);
+    const hy = FLOOR_Y - 210; ctx.fillStyle = "#1e1035"; ctx.fillRect(0, hy, CW, 24);
     VICE_CARS.forEach(car => {
       car.x += car.spd * 0.016; if (car.x > CW + 60) car.x = -60;
       ctx.fillStyle = car.color; ctx.fillRect(car.x, hy + 6, 36, 12);
@@ -1275,13 +1237,11 @@ function renderMatchCanvas() {
   ctx.fillStyle = isVice ? "#311b92" : "#f5d799"; ctx.fillRect(0, FLOOR_Y - 55, CW, CH - (FLOOR_Y - 55));
   ctx.fillStyle = isVice ? "#1a0033" : "#e2be73"; ctx.fillRect(0, FLOOR_Y, CW, CH - FLOOR_Y);
 
-  // Net
   const netY = (chosenViceCard && chosenViceCard.effect === "low_net") ? 620 : NET.y;
   ctx.fillStyle = isVice ? "#00ffff" : "#fff"; ctx.fillRect(NET.x, netY, NET.w, FLOOR_Y - netY);
   ctx.strokeStyle = "#000"; ctx.lineWidth = 2; ctx.strokeRect(NET.x, netY, NET.w, FLOOR_Y - netY);
   ctx.fillStyle = isVice ? "#ff007f" : "#ff1744"; ctx.beginPath(); ctx.arc(NET.x + 4, netY, 7, 0, Math.PI * 2); ctx.fill();
 
-  // Players + Pets
   players.forEach(p => {
     drawPet(ctx, p.pet, p.x - 65, FLOOR_Y, animTimer);
     ctx.save(); ctx.translate(p.x, p.y);
@@ -1296,7 +1256,6 @@ function renderMatchCanvas() {
     ctx.restore();
   });
 
-  // Ball
   ctx.save(); ctx.translate(ball.x, ball.y);
   if (isFrozen) { ctx.fillStyle = "rgba(128,222,234,0.75)"; ctx.fillRect(-30, -30, 60, 60); }
   ctx.rotate(ball.rot);
@@ -1306,7 +1265,6 @@ function renderMatchCanvas() {
   ctx.strokeStyle = "#111"; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(0, 0, ball.r, 0, Math.PI * 2); ctx.stroke();
   ctx.restore();
 
-  // Scoreboard
   const c1 = isVice ? "#00ffff" : "#0288d1", c2 = isVice ? "#ff007f" : "#d50000";
   ctx.save(); ctx.translate(CW / 2, FLOOR_Y + 52);
   [[-104, match.scores[0], match.sets[0], c1], [4, match.scores[1], match.sets[1], c2]].forEach(([bx, sc, st, col]) => {
@@ -1319,8 +1277,8 @@ function renderMatchCanvas() {
   ctx.restore();
 }
 
-// NAVIGATION & PANELS
 function hideAllPanels() {
+  document.getElementById("mainContainer").classList.remove("playing-lock");
   ["menuPanel","socialLobbyModal","submodeModal","viceVoteModal","lockerModal","leaderboardModal","crabchatModal","crabvilleModal","game-section","newsCutsceneModal","movieCreditsModal"].forEach(id => {
     const el = document.getElementById(id); if (el) el.classList.add("hidden");
   });
@@ -1419,7 +1377,6 @@ function launchGame() {
   match.scores = [0, 0]; match.sets = [0, 0]; match.currentSet = 1; match.over = false; match.paused = false;
   applyProfileToLocalPlayer();
 
-  // Reset Court Positions cleanly
   const startX = [260, 560, 1040, 1340];
   players.forEach((p, idx) => {
     if (!match.isOnline) {
@@ -1430,8 +1387,10 @@ function launchGame() {
   });
 
   hideAllPanels();
+  document.getElementById("mainContainer").classList.add("playing-lock");
   document.getElementById("game-section").classList.remove("hidden");
   applyTouchVisibility();
+  requestAnimationFrame(fitCourtCanvas);
   document.getElementById("roomBadge").innerText = activeGameMode === "vice" ? "Vice 2v2" : (activeGameMode === "tsunami" ? "Tsunami Escape" : "Arcade 2v2");
 
   if (match.isOnline && isHost) broadcastStartGame();
@@ -1451,13 +1410,11 @@ function backToLobbyOrMenu() {
   else document.getElementById("menuPanel").classList.remove("hidden");
 }
 function backToLobbyOrMenuFromMatch() {
-  sfx.stopMusic();
-  if (tsunamiTimerId) clearInterval(tsunamiTimerId);
+  sfx.stopMusic(); if (tsunamiTimerId) clearInterval(tsunamiTimerId);
   backToLobbyOrMenu();
 }
 function quitToMenu() {
-  sfx.stopMusic();
-  if (tsunamiTimerId) clearInterval(tsunamiTimerId);
+  sfx.stopMusic(); if (tsunamiTimerId) clearInterval(tsunamiTimerId);
   if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
   peerConnections.length = 0;
   for (let i = 1; i < 4; i++) peersConnected[i] = false;
@@ -1465,17 +1422,13 @@ function quitToMenu() {
   closeAllPanelsToMenu();
 }
 
-// ============================================================================
-// WEBRTC MULTIPLAYER (PC <-> PHONE WITH STUN & INVITE LINK)
-// ============================================================================
 let peer = null, isHost = false;
 const peerConnections = [], peersConnected = [true, false, false, false], remoteInputs = [{},{},{},{}];
 const PEER_CFG = { config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] } };
 
 function openOnlineLobby() {
   sfx.init();
-  const box = document.getElementById("onlineBox");
-  box.classList.remove("hidden");
+  document.getElementById("onlineBox").classList.remove("hidden");
   document.getElementById("quickNameInput").value = profile.name;
 }
 
@@ -1497,8 +1450,8 @@ function populateLobbyDropdowns() {
 
 function hostRoom() {
   sfx.init();
-  const qName = sanitizePlayerName(document.getElementById("quickNameInput").value, profile.name);
-  profile.name = qName; saveProfile();
+  profile.name = sanitizePlayerName(document.getElementById("quickNameInput").value, profile.name);
+  saveProfile();
   if (peer) { try { peer.destroy(); } catch (e) {} }
   const roomId = "CRAB-" + Math.floor(1000 + Math.random() * 9000);
   document.getElementById("netStatus").innerText = "Creating room " + roomId + "...";
@@ -1506,19 +1459,15 @@ function hostRoom() {
   peer = new Peer(roomId, PEER_CFG);
   peer.on("open", (id) => {
     isHost = true; match.isOnline = true; match.myPlayerIndex = 0; pendingModeContext = "online";
-    applyProfileToLocalPlayer();
-    players[0].team = 1;
+    applyProfileToLocalPlayer(); players[0].team = 1;
     document.getElementById("myCodeText").innerText = id;
     document.getElementById("playerNameInput").value = profile.name;
-    populateLobbyDropdowns();
-    hideAllPanels();
+    populateLobbyDropdowns(); hideAllPanels();
     document.getElementById("socialLobbyModal").classList.remove("hidden");
     document.getElementById("hostStartMatchBtn").classList.remove("hidden");
     refreshLobbyUI();
   });
-  peer.on("error", (err) => {
-    document.getElementById("netStatus").innerText = "Network error: " + err.type + ". Try again!";
-  });
+  peer.on("error", (err) => { document.getElementById("netStatus").innerText = "Network error: " + err.type + ". Try again!"; });
   peer.on("connection", (conn) => {
     let slot = -1;
     for (let i = 1; i < 4; i++) if (!peersConnected[i]) { slot = i; break; }
@@ -1557,8 +1506,8 @@ function joinRoom() {
   sfx.init();
   const code = document.getElementById("joinCodeInput").value.trim().toUpperCase();
   if (!code) { showToast("Enter Room Code (e.g. CRAB-1234)!", 2.0); return; }
-  const qName = sanitizePlayerName(document.getElementById("quickNameInput").value, profile.name);
-  profile.name = qName; saveProfile();
+  profile.name = sanitizePlayerName(document.getElementById("quickNameInput").value, profile.name);
+  saveProfile();
 
   if (peer) { try { peer.destroy(); } catch (e) {} }
   document.getElementById("netStatus").innerText = "Connecting to " + code + "...";
@@ -1570,8 +1519,7 @@ function joinRoom() {
       peerConnections[0] = conn;
       document.getElementById("netStatus").innerText = "Connected!";
       document.getElementById("hostStartMatchBtn").classList.add("hidden");
-      populateLobbyDropdowns();
-      hideAllPanels();
+      populateLobbyDropdowns(); hideAllPanels();
       document.getElementById("socialLobbyModal").classList.remove("hidden");
 
       if (guestInputInterval) clearInterval(guestInputInterval);
@@ -1585,11 +1533,9 @@ function joinRoom() {
       if (data.type === "WELCOME") {
         match.myPlayerIndex = data.assignedSlot;
         document.getElementById("myCodeText").innerText = code;
-        importPlayersMeta(data.playersData);
-        applyProfileToLocalPlayer();
+        importPlayersMeta(data.playersData); applyProfileToLocalPlayer();
         document.getElementById("playerNameInput").value = profile.name;
-        broadcastPlayerCustoms();
-        refreshLobbyUI();
+        broadcastPlayerCustoms(); refreshLobbyUI();
       } else if (data.type === "SYNC_CUSTOMS") {
         importPlayersMeta(data.playersData); refreshLobbyUI();
       } else if (data.type === "SCREEN_CHANGE") {
@@ -1603,8 +1549,9 @@ function joinRoom() {
       } else if (data.type === "START_GAME") {
         activeGameMode = data.mode; chosenViceCard = data.card;
         hideAllPanels();
+        document.getElementById("mainContainer").classList.add("playing-lock");
         document.getElementById("game-section").classList.remove("hidden");
-        applyTouchVisibility();
+        applyTouchVisibility(); requestAnimationFrame(fitCourtCanvas);
         if (activeGameMode === "tsunami") startTsunamiMode();
         else resetTipOff();
       } else if (data.type === "SYNC") {
@@ -1620,12 +1567,8 @@ function joinRoom() {
   peer.on("error", (err) => { document.getElementById("netStatus").innerText = "Could not reach room: " + err.type; });
 }
 
-function exportPlayersMeta() {
-  return players.map(p => ({ name: p.name, hat: p.hat, team: p.team, spriteType: p.spriteType, colorway: p.colorway, pet: p.pet }));
-}
-function importPlayersMeta(arr) {
-  arr.forEach((pd, i) => Object.assign(players[i], pd));
-}
+function exportPlayersMeta() { return players.map(p => ({ name: p.name, hat: p.hat, team: p.team, spriteType: p.spriteType, colorway: p.colorway, pet: p.pet })); }
+function importPlayersMeta(arr) { arr.forEach((pd, i) => Object.assign(players[i], pd)); }
 
 function refreshLobbyUI() {
   const t1 = document.getElementById("team1Players"), t2 = document.getElementById("team2Players");
@@ -1681,16 +1624,12 @@ function broadcastPlayerCustoms() {
     peerConnections.forEach(c => { if (c && c.open) c.send(msg); });
   }
 }
-function broadcastViceCardShuffle() {
-  peerConnections.forEach(c => { if (c && c.open) c.send({ type: "SHUFFLE_VICE_CARDS", cards: currentDrawnCards }); });
-}
+function broadcastViceCardShuffle() { peerConnections.forEach(c => { if (c && c.open) c.send({ type: "SHUFFLE_VICE_CARDS", cards: currentDrawnCards }); }); }
 function updateCardVoteCounts() {
   for (let i = 0; i < 3; i++) { const v = document.getElementById(`voteCount${i}`); if (v) v.innerText = `VOTES: ${cardVotes[i]}`; }
   peerConnections.forEach(c => { if (c && c.open) c.send({ type: "UPDATE_VOTES", votes: cardVotes }); });
 }
-function broadcastStartGame() {
-  peerConnections.forEach(c => { if (c && c.open) c.send({ type: "START_GAME", mode: activeGameMode, card: chosenViceCard }); });
-}
+function broadcastStartGame() { peerConnections.forEach(c => { if (c && c.open) c.send({ type: "START_GAME", mode: activeGameMode, card: chosenViceCard }); }); }
 function broadcastGameState() {
   const msg = {
     type: "SYNC",
@@ -1713,25 +1652,16 @@ function copyRoomLink() {
   setTimeout(() => document.getElementById("copyLinkBtn").innerText = "COPY JOIN LINK", 1500);
 }
 
-// ============================================================================
-// BEACH BAG & SHOP + LEADERBOARDS
-// ============================================================================
 function openBagShop() {
-  hideAllPanels();
-  document.getElementById("lockerModal").classList.remove("hidden");
-  renderShopUI();
+  hideAllPanels(); document.getElementById("lockerModal").classList.remove("hidden"); renderShopUI();
 }
 function renderShopUI() {
   updateCoinUI();
   document.getElementById("careerWins").innerText = profile.wins;
   document.getElementById("careerBestEscape").innerText = profile.bestEscape ? `${profile.bestEscape.toFixed(1)}s` : "--";
-
   const fillSel = (id, list, owned, cur) => {
     const el = document.getElementById(id);
-    el.innerHTML = owned.map(oid => {
-      const it = list.find(x => x.id === oid);
-      return `<option value="${oid}">${it ? it.name : oid}</option>`;
-    }).join("");
+    el.innerHTML = owned.map(oid => { const it = list.find(x => x.id === oid); return `<option value="${oid}">${it ? it.name : oid}</option>`; }).join("");
     el.value = cur;
   };
   fillSel("colorwaySelect", CATALOG.colorways, profile.ownedColorways, profile.colorway);
@@ -1740,31 +1670,19 @@ function renderShopUI() {
   fillSel("shopHatSelect", CATALOG.hats, profile.ownedHats, profile.hat);
 
   const grid = document.getElementById("shopGrid"); grid.innerHTML = "";
-  const groups = [
-    ["PET", CATALOG.pets, "ownedPets", "pet"],
-    ["HAT", CATALOG.hats, "ownedHats", "hat"],
-    ["SHELL", CATALOG.colorways, "ownedColorways", "colorway"],
-    ["CLAWS", CATALOG.claws, "ownedClaws", "clawAcc"],
-    ["HOUSE", CATALOG.houses, "ownedHouses", "house"]
-  ];
-  groups.forEach(([label, list, ownedKey, eqKey]) => {
+  [["PET",CATALOG.pets,"ownedPets","pet"],["HAT",CATALOG.hats,"ownedHats","hat"],["SHELL",CATALOG.colorways,"ownedColorways","colorway"],["CLAWS",CATALOG.claws,"ownedClaws","clawAcc"],["HOUSE",CATALOG.houses,"ownedHouses","house"]].forEach(([label, list, ownedKey, eqKey]) => {
     list.forEach(item => {
       if (item.price === 0 && profile[ownedKey].includes(item.id)) return;
-      const owned = profile[ownedKey].includes(item.id);
-      const eq = profile[eqKey] === item.id;
-      const card = document.createElement("div");
-      card.className = "shop-card";
-      card.innerHTML = `<b>[${label}] ${item.name}</b>`;
-      const btn = document.createElement("button");
-      btn.style.fontSize = "12px"; btn.style.padding = "5px";
+      const owned = profile[ownedKey].includes(item.id), eq = profile[eqKey] === item.id;
+      const card = document.createElement("div"); card.className = "shop-card"; card.innerHTML = `<b>[${label}] ${item.name}</b>`;
+      const btn = document.createElement("button"); btn.style.fontSize = "12px"; btn.style.padding = "5px";
       if (eq) { btn.innerText = "✔ EQUIPPED"; btn.disabled = true; btn.style.background = "#10b981"; btn.style.color = "#fff"; }
       else if (owned) { btn.innerText = "EQUIP"; btn.style.background = "#bae6fd"; }
       else { btn.innerText = `BUY (${item.price} CC)`; }
       btn.onclick = () => {
         if (owned) { profile[eqKey] = item.id; sfx.blip(); }
-        else if (profile.crabCoins >= item.price) {
-          profile.crabCoins -= item.price; profile[ownedKey].push(item.id); profile[eqKey] = item.id; sfx.cheer();
-        } else { showToast("Not enough CrabCoins! Play Volleyball to earn more!", 1.8); return; }
+        else if (profile.crabCoins >= item.price) { profile.crabCoins -= item.price; profile[ownedKey].push(item.id); profile[eqKey] = item.id; sfx.cheer(); }
+        else { alert("Not enough CrabCoins! Play Volleyball to earn more."); return; }
         saveProfile(); applyProfileToLocalPlayer(); renderShopUI();
       };
       card.appendChild(btn); grid.appendChild(card);
@@ -1780,8 +1698,7 @@ function onShopDropdownChange() {
 }
 
 function openLeaderboard() {
-  hideAllPanels();
-  document.getElementById("leaderboardModal").classList.remove("hidden");
+  hideAllPanels(); document.getElementById("leaderboardModal").classList.remove("hidden");
   const rows = [
     { name: profile.name, esc: profile.bestEscape ? `${profile.bestEscape.toFixed(1)}s` : "--", wins: profile.wins, coins: profile.crabCoins },
     { name: "BRODIE_SURF", esc: "46.2s", wins: 14, coins: 640 },
@@ -1790,74 +1707,43 @@ function openLeaderboard() {
   document.getElementById("leaderboardBody").innerHTML = rows.map((r, i) => `<tr><td>#${i+1}</td><td><b>${r.name}</b></td><td>${r.esc}</td><td>${r.wins}</td><td>${r.coins} CC</td></tr>`).join("");
 }
 
-// ============================================================================
-// CRABCHAT P2P DRAWING BOARD
-// ============================================================================
-const ccCanvas = document.getElementById("crabchatCanvas");
-const ccCtx = ccCanvas.getContext("2d");
+const ccCanvas = document.getElementById("crabchatCanvas"), ccCtx = ccCanvas.getContext("2d");
 let ccInk = "#102a43", ccDrawing = false, ccPeer = null, ccConn = null;
-
 function openCrabChatModal() { hideAllPanels(); document.getElementById("crabchatModal").classList.remove("hidden"); clearChatPad(); }
 function setChatInk(col) { ccInk = col; }
 function clearChatPad() { ccCtx.fillStyle = "#fff"; ccCtx.fillRect(0, 0, ccCanvas.width, ccCanvas.height); }
-function ccPos(e) {
-  const r = ccCanvas.getBoundingClientRect();
-  return { x: (e.clientX - r.left) * (ccCanvas.width / r.width), y: (e.clientY - r.top) * (ccCanvas.height / r.height) };
-}
+function ccPos(e) { const r = ccCanvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * (ccCanvas.width / r.width), y: (e.clientY - r.top) * (ccCanvas.height / r.height) }; }
 ccCanvas.addEventListener("pointerdown", (e) => { ccDrawing = true; const p = ccPos(e); ccCtx.beginPath(); ccCtx.moveTo(p.x, p.y); });
-ccCanvas.addEventListener("pointermove", (e) => {
-  if (!ccDrawing) return; const p = ccPos(e);
-  ccCtx.lineWidth = ccInk === "#ffffff" ? 16 : 3; ccCtx.strokeStyle = ccInk; ccCtx.lineCap = "round";
-  ccCtx.lineTo(p.x, p.y); ccCtx.stroke();
-});
+ccCanvas.addEventListener("pointermove", (e) => { if (!ccDrawing) return; const p = ccPos(e); ccCtx.lineWidth = ccInk === "#ffffff" ? 16 : 3; ccCtx.strokeStyle = ccInk; ccCtx.lineCap = "round"; ccCtx.lineTo(p.x, p.y); ccCtx.stroke(); });
 window.addEventListener("pointerup", () => { ccDrawing = false; });
 
 function addChatFeed(author, text, img) {
-  const feed = document.getElementById("crabchatFeed");
-  const item = document.createElement("div"); item.className = "chat-post-item";
+  const feed = document.getElementById("crabchatFeed"), item = document.createElement("div"); item.className = "chat-post-item";
   item.innerHTML = `<b style="color:#0284c7;">[${author}]:</b> ${text ? `<span>${text}</span>` : ""} ${img ? `<img src="${img}" style="max-height:46px;border:1px dashed #94a3b8;">` : ""}`;
   feed.appendChild(item); feed.scrollTop = feed.scrollHeight;
 }
 function sendCrabChatPost() {
-  const txt = document.getElementById("crabchatTextInput").value.trim();
-  const img = ccCanvas.toDataURL("image/png");
-  addChatFeed(profile.name, txt, img); sfx.blip();
-  document.getElementById("crabchatTextInput").value = ""; clearChatPad();
+  const txt = document.getElementById("crabchatTextInput").value.trim(), img = ccCanvas.toDataURL("image/png");
+  addChatFeed(profile.name, txt, img); sfx.blip(); document.getElementById("crabchatTextInput").value = ""; clearChatPad();
   if (ccConn && ccConn.open) ccConn.send({ type: "CHAT", author: profile.name, text: txt, img });
 }
 function hostCrabChat() {
   const code = "CHAT-" + Math.floor(1000 + Math.random() * 9000);
   ccPeer = new Peer(code, PEER_CFG);
   ccPeer.on("open", id => document.getElementById("crabchatRoomLabel").innerText = id);
-  ccPeer.on("connection", c => {
-    ccConn = c;
-    c.on("data", d => { if (d.type === "CHAT") addChatFeed(d.author, d.text, d.img); });
-  });
+  ccPeer.on("connection", c => { ccConn = c; c.on("data", d => { if (d.type === "CHAT") addChatFeed(d.author, d.text, d.img); }); });
 }
 function joinCrabChat() {
-  const code = document.getElementById("chatJoinInput").value.trim().toUpperCase();
-  if (!code) return;
+  const code = document.getElementById("chatJoinInput").value.trim().toUpperCase(); if (!code) return;
   ccPeer = new Peer(PEER_CFG);
-  ccPeer.on("open", () => {
-    ccConn = ccPeer.connect(code);
-    ccConn.on("open", () => document.getElementById("crabchatRoomLabel").innerText = code);
-    ccConn.on("data", d => { if (d.type === "CHAT") addChatFeed(d.author, d.text, d.img); });
-  });
+  ccPeer.on("open", () => { ccConn = ccPeer.connect(code); ccConn.on("open", () => document.getElementById("crabchatRoomLabel").innerText = code); ccConn.on("data", d => { if (d.type === "CHAT") addChatFeed(d.author, d.text, d.img); }); });
 }
 
-// ============================================================================
-// CRABVILLE 2D VILLAGE, HOUSES, PETS & BRODIE DIALOGUE
-// ============================================================================
-const cvCanvas = document.getElementById("crabvilleCanvas");
-const cvCtx = cvCanvas.getContext("2d");
+const cvCanvas = document.getElementById("crabvilleCanvas"), cvCtx = cvCanvas.getContext("2d");
 let cvZone = "plaza";
-const waddler = { x: 640, y: 520, tx: 640, ty: 520, legAnim: 0, emote: "", emoteT: 0, speech: "", speechT: 0 };
+const waddler = { x: 640, y: 520, tx: 640, ty: 520, emote: "", emoteT: 0, speech: "", speechT: 0 };
 
-function openCrabville() {
-  hideAllPanels();
-  document.getElementById("crabvilleModal").classList.remove("hidden");
-  travelZone("plaza");
-}
+function openCrabville() { hideAllPanels(); document.getElementById("crabvilleModal").classList.remove("hidden"); travelZone("plaza"); }
 function closeCrabville() { sfx.stopMusic(); closeAllPanelsToMenu(); }
 function travelZone(z) {
   cvZone = z; waddler.x = 640; waddler.y = 520; waddler.tx = 640; waddler.ty = 520;
@@ -1881,18 +1767,15 @@ function renderFurnitureTray() {
   });
 }
 function showDialogue(avatar, speaker, text, options = []) {
-  document.getElementById("rpgAvatar").innerText = avatar;
-  document.getElementById("rpgSpeaker").innerText = speaker;
+  document.getElementById("rpgAvatar").innerText = avatar; document.getElementById("rpgSpeaker").innerText = speaker;
   document.getElementById("rpgText").innerText = text;
   const optBox = document.getElementById("rpgOptions"); optBox.innerHTML = "";
   options.forEach(o => {
     const b = document.createElement("button"); b.className = "rpg-btn"; b.innerText = o.label;
-    b.onclick = () => { sfx.blip(); o.action(); };
-    optBox.appendChild(b);
+    b.onclick = () => { sfx.blip(); o.action(); }; optBox.appendChild(b);
   });
   const cls = document.createElement("button"); cls.className = "rpg-btn"; cls.style.background = "#e11d48"; cls.innerText = "Close";
-  cls.onclick = () => document.getElementById("rpgDialogueBox").classList.add("hidden");
-  optBox.appendChild(cls);
+  cls.onclick = () => document.getElementById("rpgDialogueBox").classList.add("hidden"); optBox.appendChild(cls);
   document.getElementById("rpgDialogueBox").classList.remove("hidden");
 }
 
@@ -1909,8 +1792,7 @@ cvCanvas.addEventListener("pointerdown", (e) => {
           else showDialogue("🏄", "Brodie", `You need ${p.price} CC, dude! Play Volleyball to earn more!`);
         }
       }));
-      showDialogue("🏄", "Brodie's Surf & Pet Shack", "Duuude! Adopt a Pet Worm or grab fresh gear!", opts);
-      return;
+      showDialogue("🏄", "Brodie's Surf & Pet Shack", "Duuude! Adopt a Pet Worm or grab fresh gear!", opts); return;
     }
     if (cx > 840 && cx < 1120 && cy > 160 && cy < 400) {
       const opts = CATALOG.houses.map(h => ({
@@ -1921,16 +1803,14 @@ cvCanvas.addEventListener("pointerdown", (e) => {
           else showDialogue("🏠", "Real Estate", `You need ${h.price} CC for this Beach House!`);
         }
       }));
-      showDialogue("🏠", "Shell Real Estate", "Upgrade your Beach House residence:", opts);
-      return;
+      showDialogue("🏠", "Shell Real Estate", "Upgrade your Beach House residence:", opts); return;
     }
     if (Math.hypot(cx - 640, cy - 480) < 95) {
-      if (profile.crabCoins >= 1) { awardCoins(-1); waddler.speech = "Made a wish! 🌊"; waddler.speechT = 2.5; sfx.blip(); }
-      return;
+      if (profile.crabCoins >= 1) { awardCoins(-1); waddler.speech = "Made a wish! 🌊"; waddler.speechT = 2.5; sfx.blip(); } return;
     }
   } else if (cvZone === "diner" && cy > 230 && cy < 370) {
     awardCoins(5); waddler.speech = "Flipped a golden waffle! (+5 CC) 🥞"; waddler.speechT = 2.5; sfx.cheer(); return;
-  } else if (cvZone === "beach" && cx > 650 && cy > 380 && cy < 520) {
+  } else if (cvZone === "beach" && cx > 580 && cy > 380 && cy < 520) {
     awardCoins(3); waddler.speech = "Caught a shiny reef shell! (+3 CC) 🐚"; waddler.speechT = 2.5; sfx.blip(); return;
   }
   waddler.tx = cx; waddler.ty = Math.max(330, Math.min(660, cy));
@@ -1938,34 +1818,29 @@ cvCanvas.addEventListener("pointerdown", (e) => {
 
 function triggerEmote(em) { waddler.emote = em; waddler.emoteT = 3.0; sfx.blip(); }
 function sendVillageChat() {
-  const inp = document.getElementById("cvChatInput"); const txt = inp.value.trim(); if (!txt) return;
+  const inp = document.getElementById("cvChatInput"), txt = inp.value.trim(); if (!txt) return;
   waddler.speech = txt; waddler.speechT = 4.0; inp.value = ""; sfx.blip();
 }
 
-// ADMIN CONSOLE (Non-plaintext check for "CRABKING2026")
 function verifyAdminPass(s) {
-  const h = s.trim().toUpperCase().split("").map((c, i) => (c.charCodeAt(0) ^ 90) + i).join("-");
-  return h === "25-9-29-27-21-24-26-36-112-115-114-119";
+  return s.trim().toUpperCase().split("").map((c, i) => (c.charCodeAt(0) ^ 90) + i).join("-") === "25-9-29-27-21-24-26-36-112-115-114-119";
 }
 function openAdminPrompt() {
   const p = prompt("Enter Admin Passphrase:");
   if (!p || !verifyAdminPass(p)) { alert("Access Denied."); return; }
-  const choice = prompt("ADMIN AUTHENTICATED!\n1. +5,000 CrabCoins\n2. Unlock All Hats/Pets/Skins/Houses\nEnter 1 or 2:");
-  if (choice === "1") { awardCoins(5000, "Admin"); }
-  else if (choice === "2") {
-    profile.ownedHats = CATALOG.hats.map(x => x.id);
-    profile.ownedColorways = CATALOG.colorways.map(x => x.id);
-    profile.ownedClaws = CATALOG.claws.map(x => x.id);
-    profile.ownedPets = CATALOG.pets.map(x => x.id);
-    profile.ownedHouses = CATALOG.houses.map(x => x.id);
-    saveProfile(); alert("All cosmetics unlocked!");
+  const c = prompt("ADMIN AUTHENTICATED!\n1. +5,000 CrabCoins\n2. Unlock All Hats/Pets/Skins/Houses\nEnter 1 or 2:");
+  if (c === "1") awardCoins(5000);
+  else if (c === "2") {
+    profile.ownedHats = CATALOG.hats.map(x => x.id); profile.ownedColorways = CATALOG.colorways.map(x => x.id);
+    profile.ownedClaws = CATALOG.claws.map(x => x.id); profile.ownedPets = CATALOG.pets.map(x => x.id);
+    profile.ownedHouses = CATALOG.houses.map(x => x.id); saveProfile(); alert("All cosmetics unlocked!");
   }
 }
 
 function renderCrabville(dt) {
   if (document.getElementById("crabvilleModal").classList.contains("hidden")) return;
   const dx = waddler.tx - waddler.x, dy = waddler.ty - waddler.y, dist = Math.hypot(dx, dy);
-  if (dist > 4) { waddler.x += (dx / dist) * 280 * dt; waddler.y += (dy / dist) * 280 * dt; waddler.legAnim += dt * 12; }
+  if (dist > 4) { waddler.x += (dx / dist) * 280 * dt; waddler.y += (dy / dist) * 280 * dt; }
   if (waddler.emoteT > 0) waddler.emoteT -= dt;
   if (waddler.speechT > 0) waddler.speechT -= dt;
 
@@ -2007,7 +1882,6 @@ function renderCrabville(dt) {
     });
   }
 
-  // Pet + Waddler Crab
   drawPet(cvCtx, profile.pet, waddler.x - 65, waddler.y + 18, animTimer);
   cvCtx.save(); cvCtx.translate(waddler.x, waddler.y); cvCtx.scale(0.85, 0.85);
   drawVectorCrab(cvCtx, { colorway: profile.colorway, clawAcc: profile.clawAcc, team: 1 });
@@ -2019,7 +1893,6 @@ function renderCrabville(dt) {
   cvCtx.restore();
 }
 
-// MASTER 60HZ LOOP
 let lastT = performance.now();
 function masterLoop(now) {
   const dt = Math.min((now - lastT) / 1000, 0.05);
@@ -2066,7 +1939,6 @@ function masterLoop(now) {
   requestAnimationFrame(masterLoop);
 }
 
-// URL AUTO-JOIN (?room=CRAB-XXXX)
 window.addEventListener("DOMContentLoaded", () => {
   loadProfile();
   applyTouchVisibility();
@@ -2085,59 +1957,78 @@ window.addEventListener("DOMContentLoaded", () => {
 
 ---
 
-### 2. Future & Past Changes Prompt (GitHub HTML Version)
-
-Save this block as **`CRAB_VOLLEYBALL_GITHUB_CHANGELOG_AND_PROMPT.txt`** so you can paste it into any future session:
+### 2. Tomorrow's Prompt + All Info & Full History (Save as `.txt`)
 
 ```text
 ================================================================================
-CRAB VOLLEYBALL GITHUB EDITION — CHANGELOG & FUTURE DEVELOPMENT PROMPT
+CRAB VOLLEYBALL UNIVERSE — MASTER REFERENCE, CHANGELOG & TOMORROW'S PROMPT
 ================================================================================
-ADMIN PASSPHRASE (For [Admin] button in CrabVille): CRABKING2026
-SECRET CHARACTER CODE (In Pre-Lobby): doby
+LIVE GITHUB REPO:       https://github.com/crabvolleyball/crab-volley
+EXPECTED GITHUB PAGES:  https://crabvolleyball.github.io/crab-volley/
+ADMIN PASSPHRASE:       CRABKING2026  (Click [Admin] at bottom-right of CrabVille)
+SECRET LOBBY CODE:      doby          (Unlocks Doby photo/sprite in Pre-Lobby)
 
 --------------------------------------------------------------------------------
-VERSION HISTORY (WHAT IS IN THIS FINAL MASTERWORK BUILD)
+WHAT IS IN THIS WORKING GITHUB BUILD (ALL MODES & FIXES):
 --------------------------------------------------------------------------------
-1. DEC 17 CORE VOLLEYBALL ENGINE (RESTORED 100%):
-   - 2v2 / Solo vs Smart AI Bots, First to 5 Points, Best of 3 Sets.
-   - Center tip-off, weighted crab landings, teammate head-bounces,
-     crush-down aerial slams, and claw-swing hammer spikes.
-   - Standard Beach + Vice Mode (Synthwave sunset, neon coastal highway with
-     driving sports cars, 3-Card Popular Vote + Animated Reshuffle + all 10
-     Vice Cards: Mega Claws, Moon Gravity, Cryofreeze, Mini Crabs, Crab Rave,
-     Turbo Roller, Beach Boulder, Spring Shoes, Short Net, Pinball Chaos).
+1. CLASSIC BACK-TO-BASICS MENU + AUTO-FIT & SCROLLING:
+   - Symmetrical 2-column main buttons (PLAY SOLO / BOTS + 4-PLAYER ONLINE MATCH)
+     plus a clean 4-button row (CrabVille, Shop & Pets, CrabChat, Ranks).
+   - Scroll-safe main container (margin: auto + overflow-y: auto) so smaller
+     screens/phones never get cut off.
+   - Exact JS court scaler (fitCourtCanvas) auto-stretches the 1600x850 court to
+     fill any screen while keeping phone touch controls visible.
 
-2. TSUNAMI WAFFLE HOUSE ESCAPE MODE:
-   - Action News 6 Audrey PoppaGee broadcast cutscene (with live bar + Skip).
-   - 20,000ft East scrolling pier run away from the rising Tsunami wave to
-     reach the 24-Hour Waffle House, recording fastest times to Leaderboards.
+2. CORE 2v2 VOLLEYBALL PHYSICS (DEC 17 CORE):
+   - First to 5 Points, Best of 3 Sets, Center Tip-Off, Weighted Landings.
+   - Claw-Swing Hammer Spikes (A/D + ArrowLeft/ArrowRight or Q/E + Space),
+     Aerial Crush-Downs, Teammate Head-Bounces, Smart AI Bots.
 
-3. CROSS-PLATFORM PC + PHONE MULTIPLAYER FIXES:
-   - PeerJS WebRTC configured with explicit Google STUN ICE servers for
-     PC <-> Phone connectivity across Wi-Fi/cellular.
-   - Shareable ?room=CRAB-XXXX auto-fill invite links.
-   - Strict 2-per-team Pre-Lobby syncing names, hats, pets, colorways & doby.
-   - Separated keyboard + multi-touch pointer events + responsive 100dvh layout
-     + manual HUD Touchpad toggle (AUTO / ON / OFF).
+3. ALL GAME MODES INTACT:
+   - Standard Beach (2v2): Sunny sky, drifting clouds, flip scoreboard.
+   - Vice Mode (2v2): Synthwave sunset, neon coastal highway + moving cars,
+     3-Card Popular Vote + Animated Reshuffle + ALL 10 Vice Cards:
+     1) Mega Claws   2) Moon Gravity  3) Cryofreeze    4) Mini Crabs  5) Crab Rave
+     6) Turbo Roller 7) Beach Boulder 8) Spring Shoes  9) Short Net  10) Pinball Chaos
+   - Tsunami Waffle Escape: Action News 6 Audrey PoppaGee broadcast cutscene +
+     20,000ft East collapsing-pier sprint to the 24-Hour Waffle House + Credits.
 
-4. CRABVILLE VILLAGE, BEACH HOUSES, PETS & SHOP:
-   - 5 interactive zones (Plaza, 24/7 Diner, Pier, Rave Nightclub, My House).
-   - Brodie's Shop & Shell Real Estate with in-canvas RPG dialogue box.
-   - Persistent CrabCoins, Hats, Shell Colorways (incl. Rainbow Chroma),
-     Claw Accessories, Beach Houses + placeable furniture, and Pet Followers
-     (wiggling Pet Worm, Starfish, Baby Crab, Doby Pup) visible in matches too!
-   - Web Audio synthesized SFX + Nightclub Rave beat (no missing audio files).
-   - P2P CrabChat drawing board.
+4. PC <-> PHONE MULTIPLAYER (WEBRTC PEERJS):
+   - Google STUN ICE servers configured for Wi-Fi / cellular cross-play.
+   - Shareable ?room=CRAB-XXXX invite links that auto-fill & open join screen.
+   - Strict 2-per-team Pre-Lobby syncing names, hats, pets, skins & doby.
+   - Separated keyboard + multi-touch pointer events + TOUCH: AUTO/ON/OFF button.
+
+5. CRABVILLE VILLAGE, BEACH HOUSES, PETS, SHOP & CRABCHAT:
+   - 5 Zones: Plaza (Brodie's Pet/Surf Shop, Shell Real Estate, Wishing Fountain),
+     24/7 Diner (Waffle-flipping mini-job +5 CC), Beach/Pier (Beachcombing +3 CC),
+     Rave Nightclub (Synthesized Crab Rave beat), and My House (place furniture).
+   - Pets: Wiggling segmented Pet Worm, Pet Starfish, Baby Crab, Doby Pup (follow
+     your crab in both CrabVille AND on the Volleyball court!).
+   - Cosmetics saved in localStorage: Hats, Shell Colorways (incl. Rainbow Chroma),
+     Claw Accessories (Boxing Gloves, Gold Pinchers, Glowsticks), Houses.
+   - P2P CrabChat drawing & messaging board.
+   - Zero missing external .mp3/.wav errors (Web Audio synthesizer built-in).
+
+6. ROBLOX EDITION NOTE:
+   - Separate 5-script Roblox Studio Luau package was also designed where Roblox
+     users become 3D Crabs (with CrabConfig, CrabWorldAndRigs, CrabDataAndShop,
+     CrabMasterServer, CrabMasterClient), including CrabVille Village island,
+     Houses, Pet Worm, Robux MarketplaceService Gamepasses/Dev Products,
+     Admin UserId whitelist, and PC/Phone/Console (Gamepad) support.
 
 --------------------------------------------------------------------------------
-PROMPT FOR FUTURE CHANGES ON THIS GITHUB index.html
+COPY-PASTE PROMPT FOR TOMORROW'S SESSION:
 --------------------------------------------------------------------------------
-"Here is my working Crab Volleyball GitHub index.html. Keep ALL existing
-volleyball physics, Vice Mode (all 10 cards + live voting/reshuffle),
-Tsunami Waffle Escape, PC-to-Phone PeerJS WebRTC multiplayer + ?room= links,
-multi-touch mobile controls, CrabVille Village, Beach Houses, Pets (Pet Worm),
-Shop, CrabChat, and Admin Console 100% functional. Do NOT stub out or remove
-existing listeners or game modes. Now add/update: [DESCRIBE NEW FEATURE HERE]."
+"Here is my working Crab Volleyball GitHub index.html (and we also have the
+5-script Roblox Studio edition). Keep the clean back-to-basics menu layout,
+scroll-safe menus, fitCourtCanvas auto-stretch, ALL game modes (Standard Beach,
+Vice Mode with all 10 cards + voting/reshuffle, Tsunami Waffle Escape),
+PC-to-Phone PeerJS multiplayer + ?room= invite links, multi-touch controls,
+CrabVille Village, Beach Houses, Pets (Pet Worm), Shop, CrabChat, and Admin
+Console (CRABKING2026) 100% intact and functional. Do NOT paste prose into HTML
+or strip existing event handlers. Today I want to add/upgrade:
+[DESCRIBE WHAT WE ARE WORKING ON TODAY—e.g. Diner/Pier minigames, House
+exterior customization, Public house visiting, or Roblox Studio expansion]."
 ================================================================================
 ```
